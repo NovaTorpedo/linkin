@@ -1,0 +1,127 @@
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:32:49)
+OBJ import of 'base.obj' took 10.95 ms
+OBJ import of 'high-poly.obj' took 1.91 ms
+OBJ import of 'eyebrow006.obj' took 0.25 ms
+OBJ import of 'eyelashes02.obj' took 0.33 ms
+OBJ import of 'teeth_base.obj' took 2.62 ms
+OBJ import of 'tongue01.obj' took 0.36 ms
+OBJ import of 'ladieshoodiedown1.obj' took 5.92 ms
+OBJ import of 'mens_elv_jeans2slf.obj' took 2.26 ms
+OBJ import of 'sneakers.obj' took 5.30 ms
+OBJ import of 'elvs_mickey_afro.obj' took 1.21 ms
+Time: 00:11.58 (Saving: 00:00.06)
+
+Time: 00:09.02 (Saving: 00:00.02)
+
+Time: 00:10.61 (Saving: 00:00.01)
+
+Time: 00:10.59 (Saving: 00:00.01)
+
+Time: 00:10.61 (Saving: 00:00.01)
+
+Time: 00:10.50 (Saving: 00:00.01)
+
+OBJ import of 'base.obj' took 10.79 ms
+OBJ import of 'high-poly.obj' took 1.84 ms
+OBJ import of 'eyebrow006.obj' took 0.21 ms
+OBJ import of 'eyelashes02.obj' took 0.30 ms
+OBJ import of 'teeth_base.obj' took 2.64 ms
+OBJ import of 'tongue01.obj' took 0.34 ms
+OBJ import of 'knitted_sweater_01.obj' took 1.21 ms
+OBJ import of 'mens_elv_jeans2slf.obj' took 2.28 ms
+OBJ import of 'elvs_basic_flatshoe2a.obj' took 8.11 ms
+OBJ import of 'afro01.obj' took 1.28 ms
+Time: 00:09.87 (Saving: 00:00.02)
+
+Time: 00:07.87 (Saving: 00:00.02)
+
+OBJ import of 'base.obj' took 10.69 ms
+OBJ import of 'high-poly.obj' took 1.82 ms
+OBJ import of 'eyebrow006.obj' took 0.23 ms
+OBJ import of 'eyelashes02.obj' took 0.33 ms
+OBJ import of 'teeth_base.obj' took 2.64 ms
+OBJ import of 'tongue01.obj' took 0.35 ms
+OBJ import of 'knitted_sweater_02.obj' took 1.14 ms
+OBJ import of 'pants_wool.obj' took 1.22 ms
+OBJ import of 'elvs_basic_flatshoe2a.obj' took 6.02 ms
+OBJ import of 'cornrowsofelv5.obj' took 10.59 ms
+Time: 00:10.11 (Saving: 00:00.02)
+
+Time: 00:08.29 (Saving: 00:00.02)
+
+OBJ import of 'base.obj' took 10.72 ms
+OBJ import of 'high-poly.obj' took 1.82 ms
+OBJ import of 'eyebrow006.obj' took 0.22 ms
+OBJ import of 'eyelashes02.obj' took 0.34 ms
+OBJ import of 'teeth_base.obj' took 2.64 ms
+OBJ import of 'tongue01.obj' took 0.32 ms
+OBJ import of 'ladieshoodiedown1.obj' took 5.94 ms
+OBJ import of 'mens_elv_jeans2slf.obj' took 2.39 ms
+OBJ import of 'sneakers.obj' took 5.18 ms
+OBJ import of 'curly2.obj' took 2.28 ms
+Time: 00:13.58 (Saving: 00:00.02)
+
+OBJ import of 'base.obj' took 10.80 ms
+OBJ import of 'high-poly.obj' took 1.84 ms
+OBJ import of 'eyebrow006.obj' took 0.23 ms
+OBJ import of 'eyelashes02.obj' took 0.24 ms
+OBJ import of 'teeth_base.obj' took 2.64 ms
+OBJ import of 'tongue01.obj' took 0.33 ms
+OBJ import of 'knitted_sweater_01.obj' took 1.20 ms
+OBJ import of 'mens_elv_jeans2slf.obj' took 2.25 ms
+OBJ import of 'elvs_basic_flatshoe2a.obj' took 6.15 ms
+OBJ import of 'o4saken_curly01.obj' took 37.55 ms
+Time: 00:16.21 (Saving: 00:00.02)
+
+OBJ import of 'base.obj' took 11.55 ms
+OBJ import of 'high-poly.obj' took 1.81 ms
+OBJ import of 'eyebrow006.obj' took 0.24 ms
+OBJ import of 'eyelashes02.obj' took 0.32 ms
+OBJ import of 'teeth_base.obj' took 2.66 ms
+OBJ import of 'tongue01.obj' took 0.32 ms
+OBJ import of 'knitted_sweater_02.obj' took 1.10 ms
+OBJ import of 'pants_wool.obj' took 1.22 ms
+OBJ import of 'elvs_basic_flatshoe2a.obj' took 6.08 ms
+OBJ import of 'elvs_braid_bun_q1.obj' took 6.36 ms
+Time: 00:10.94 (Saving: 00:00.02)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 0 elvs_micky_afro ['elvs_hooded_sweat_jacket1', 'elvs_jeans_straight_leg', 'culturalibre_sneakers'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_elvs_hooded_sweat_jacket1': 9935, 'c_elvs_jeans_straight_leg': 3109, 'c_culturalibre_sneakers': 5518, 'Hair': 866}
+KEYS ['Basis', 'viseme_aa', 'viseme_CH', 'viseme_DD', 'viseme_E', 'viseme_FF', 'viseme_I', 'viseme_kk', 'viseme_nn', 'viseme_O', 'viseme_PP', 'viseme_RR', 'viseme_sil', 'viseme_SS', 'viseme_TH', 'viseme_U', 'browDownLeft', 'browDownRight', 'browInnerUp', 'browOuterUpLeft', 'browOuterUpRight', 'cheekPuff', 'cheekSquintLeft', 'cheekSquintRight', 'eyeBlinkLeft', 'eyeBlinkRight', 'eyeLookDownLeft', 'eyeLookDownRight', 'eyeLookInLeft', 'eyeLookInRight', 'eyeLookOutLeft', 'eyeLookOutRight', 'eyeLookUpLeft', 'eyeLookUpRight', 'eyeSquintLeft', 'eyeSquintRight', 'eyeWideLeft', 'eyeWideRight', 'jawForward', 'jawLeft', 'jawOpen', 'jawRight', 'mouthClose', 'mouthDimpleLeft', 'mouthDimpleRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthFunnel', 'mouthLeft', 'mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthPressLeft', 'mouthPressRight', 'mouthPucker', 'mouthRight', 'mouthRollLower', 'mouthRollUpper', 'mouthShrugLower', 'mouthShrugUpper', 'mouthSmileLeft', 'mouthSmileRight', 'mouthStretchLeft', 'mouthStretchRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'noseSneerLeft', 'noseSneerRight', 'tongueOut']
+MATS [('angie', ['angie.body', 'angie.nipple', 'angie.lips', 'angie.fingernails', 'angie.toenails', 'angie.ears', 'angie.genitals']), ('angie.high-poly', ['angie.high-poly']), ('angie.eyebrow006', ['angie.eyebrow006']), ('angie.eyelashes02', ['angie.eyelashes02']), ('angie.teeth_base', ['angie.teeth_base']), ('angie.tongue01', ['angie.tongue01']), ('angie.elvs_hooded_sweat_jacket1', ['angie.elvs_hooded_sweat_jacket1']), ('angie.elvs_jeans_straight_leg', ['angie.elvs_jeans_straight_leg']), ('angie.culturalibre_sneakers', ['angie.culturalibre_sneakers']), ('angie.elvs_micky_afro', ['angie.elvs_micky_afro'])]
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 1 afro01 ['mindfront_knitted_sweater_01', 'elvs_jeans_straight_leg', 'elvs_flatshoe_plain1'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_mindfront_knitted_sweater_01': 1355, 'c_elvs_jeans_straight_leg': 3109, 'c_elvs_flatshoe_plain1': 8712, 'Hair': 2196}
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 2 elvs_braided_rows ['mindfront_knitted_sweater_02', 'toigo_wool_pants', 'elvs_flatshoe_plain1'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_mindfront_knitted_sweater_02': 1303, 'c_toigo_wool_pants': 1372, 'c_elvs_flatshoe_plain1': 8712, 'Hair': 21742}
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 3 punkduck_alpha7_curly2 ['elvs_hooded_sweat_jacket1', 'elvs_jeans_straight_leg', 'culturalibre_sneakers'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_elvs_hooded_sweat_jacket1': 9935, 'c_elvs_jeans_straight_leg': 3109, 'c_culturalibre_sneakers': 5518, 'Hair': 3266}
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 4 o4saken_curly01 ['mindfront_knitted_sweater_01', 'elvs_jeans_straight_leg', 'elvs_flatshoe_plain1'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_mindfront_knitted_sweater_01': 1355, 'c_elvs_jeans_straight_leg': 3109, 'c_elvs_flatshoe_plain1': 8712, 'Hair': 122875}
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+BUILT angie 5 elvs_braid_bun ['mindfront_knitted_sweater_02', 'toigo_wool_pants', 'elvs_flatshoe_plain1'] eye z 1.22 y -0.097 {'Eyes': 1064, 'Eyebrows': 124, 'Eyelashes': 250, 'Teeth': 3868, 'Tongue': 226, 'c_mindfront_knitted_sweater_02': 1303, 'c_toigo_wool_pants': 1372, 'c_elvs_flatshoe_plain1': 8712, 'Hair': 10572}
+
+Blender quit
