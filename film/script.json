@@ -1,0 +1,22 @@
+{"title":"Angel's Chronicles","scene":"The Comparison",
+"voices":{"W":{"id":"aai-selena","semitones":2.0},"A":{"id":"aai-kendra","semitones":4.0}},
+"lines":[
+{"id":"w01","who":"W","text":"I hate Nelly na her Diva Gals!","say":"I hate Nelly, nah her Diva Gals!"},
+{"id":"w02","who":"W","text":"Aki she views my status memes, na hata she doesn't react.","say":"Ah-kee, she views my status memes, nah hah-tah she doesn't react!"},
+{"id":"w03","who":"W","text":"Bytha, what about you, bess?","say":"By the way... what about you, bess?"},
+{"id":"w04","who":"W","text":"Hiyo weight you gotta lose, bess... it's so out there!","say":"Hee-yoh weight, you gotta lose, bess. It's so out there!"},
+{"id":"a01","who":"A","text":"Oh... yeah. I know.","say":"Oh... yeah. I know."},
+{"id":"w05","who":"W","text":"No offence, babe. I'm just being honest.","say":"No offence, babe. I'm just being honest."},
+{"id":"w06","who":"W","text":"Si you want us to slay together?","say":"See, you want us to slay together?"},
+{"id":"a02","who":"A","text":"Yeah... definitely... Am working on it, beb.","say":"Yeah... definitely. Am working, working on it, beb."},
+{"id":"w07","who":"W","text":"Anyway, there's a party on Saturday. Damian is hosting. You should come.","say":"Anyway! There's a party on Saturday. Damian is hosting. You should come!"},
+{"id":"a03","who":"A","text":"Really? Who's coming?","say":"Really? Who's coming?"},
+{"id":"w08","who":"W","text":"Everyone! Tony will be there too. Apparently, he's bringing his friends.","say":"Everyone! Tony will be there too! Apparently, he's bringing his friends."},
+{"id":"w09","who":"W","text":"Bess, you need to come out more. You're always indoors like someone's grandmother.","say":"Bess, you need to come out more. You're always indoors, like someone's grandmother."},
+{"id":"a04","who":"A","text":"I'll try.","say":"Heh. I'll try."},
+{"id":"w10","who":"W","text":"And please, do something with that hair. We need to upgrade you!","say":"And please, do something with that hair. We need to upgrade you! Ha ha ha!"},
+{"id":"a05","who":"A","text":"Haha... very funny.","say":"Ha ha. Very funny."},
+{"id":"w11","who":"W","text":"Love you, twin! Byeee!","say":"Love you, twin! Byeee!"},
+{"id":"a06","who":"A","text":"Love you too.","say":"Love you too."},
+{"id":"a07","who":"A","text":"Disgusting.","say":"Disgusting."}
+]}
