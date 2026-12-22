@@ -54,7 +54,7 @@ def _bed(s,dark=0.):
 def s02_phone(s,sh):
     e,a,ph,g,E=_bed(s); s.img(ph,lambda t: feed(t)); c0=E+P(-.02,-.33,-.17)
     def up(t):
-        e['rain'](t); angie_bed(a,t,7); c=c0+P(.004*wob(t,2),0,.005*wob(t,4)); n=(E+P(0,0,-.02)-c).normalized(); a.look(c,.85); a.eyes(c); a.expr(mouthSmile=.35); a.blink(t); a.hold_phone('R',c,n,Z,P(-.5,.2,-1),press=.3*smooth(.1,.3,t)*(1-smooth(.4,.6,t))); lap(a,'L',t); K.pose_phone(ph,c,n); setglow(g,c,n,.40)
+        e['rain'](t); angie_bed(a,t,7); c=c0+P(.004*wob(t,2),0,.005*wob(t,4)); n=(E+P(0,0,-.02)-c).normalized(); a.look(c,.85); a.eyes(c); a.expr(mouthSmile=.35); a.blink(t); a.hold_phone('R',c,n,Z,P(-.5,.2,-1),press=.3*smooth(.1,.3,t)*(1-smooth(.4,.6,t))); lap(a,'L',t); K.pose_phone(ph,c,n); setglow(g,c,n,.14)
         k=smooth(.3,4.85,t); u=(Z-n*Z.dot(n)).normalized(); p=V(lerp(E+P(.25,.36,.10),c+n*.082,k**1.4)); s.cam.set(t,p,V(lerp(c+P(.03,0,.03),c+u*.012,smooth(0,3.4,t))),lerp(42,36,k),c,2.4,hand=.9*(1-k*.85))
     s.up=up
 def s05_silence(s,sh):
@@ -85,7 +85,7 @@ def s19_compare(s,sh):
 def s20_selfie(s,sh):
     e,a,ph,g,E=_bed(s,.55); s.img(ph,lambda t: f'{PLATE}/ui_selfcam.jpg'); fl=glow((1,.97,.92),0); s.lights=[fl]
     def up(t):
-        e['rain'](t); r=smooth(.1,1.0,t)*(1-.8*smooth(3.0,3.9,t)); angie_bed(a,t,8-5*r); c=V(lerp(E+P(-.02,-.30,-.20),E+P(-.07,-.255,-.02),r)); n=(E-c).normalized(); a.look(c,.8,tilt=5*r); a.eyes(c); sm=keys(t,(.9,0.),(1.7,.72),(2.75,.72),(3.3,.0)); a.expr(mouthSmile=sm,cheekSquint=sm*.35,eyeWide=.25*r,browInnerUp=lerp(.55,.3,r),mouthFrown=.4*smooth(3.2,3.8,t),eyeSquint=.5*smooth(2.6,2.64,t)*(1-smooth(2.7,2.95,t)),jawOpen=.05*sm); a.blink(t,(2.72,)); a.hold_phone('R',c,n,Z,P(-.6,.1,-1),press=.8*smooth(2.4,2.58,t)*(1-smooth(2.7,2.9,t))); lap(a,'L',t); K.pose_phone(ph,c,n); f=1. if 2.58<=t<2.70 else 0.; setglow(g,c,n,1.4); setglow(fl,c+n*.004,n,5.5*f); s.cam.set(t,E+P(.40,-.80,-.02)+P(-.06,.05,0)*smooth(0,4,t),E+P(-.045,-.09,-.03),58,E+P(.02,-.05,0),2.2,.9,seed=12)
+        e['rain'](t); r=smooth(.1,1.0,t)*(1-.8*smooth(3.0,3.9,t)); angie_bed(a,t,8-5*r); c=V(lerp(E+P(-.02,-.30,-.20),E+P(-.07,-.255,-.02),r)); n=(E-c).normalized(); a.look(c,.8,tilt=5*r); a.eyes(c); sm=keys(t,(.9,0.),(1.7,.72),(2.75,.72),(3.3,.0)); a.expr(mouthSmile=sm,cheekSquint=sm*.35,eyeWide=.25*r,browInnerUp=lerp(.55,.3,r),mouthFrown=.4*smooth(3.2,3.8,t),eyeSquint=.5*smooth(2.6,2.64,t)*(1-smooth(2.7,2.95,t)),jawOpen=.05*sm); a.blink(t,(2.72,)); a.hold_phone('R',c,n,Z,P(-.6,.1,-1),press=.8*smooth(2.4,2.58,t)*(1-smooth(2.7,2.9,t))); lap(a,'L',t); K.pose_phone(ph,c,n); f=1. if 2.58<=t<2.70 else 0.; setglow(g,c,n,1.4); setglow(fl,c+n*.004,n,3.2*f); s.cam.set(t,E+P(.40,-.80,-.02)+P(-.06,.05,0)*smooth(0,4,t),E+P(-.045,-.09,-.03),58,E+P(.02,-.05,0),2.2,.9,seed=12)
     s.up=up
 def s21_disgusting(s,sh):
     e,a,ph,g,E=_bed(s,.6); s.cuts=[2.3,4.25]; c0=E+P(0,-.29,-.17)
@@ -187,7 +187,7 @@ def p_photo(s,sh):
 def p_selfie(s,sh):
     e,a,ph,g,E=_bed(s,.55); ph.hide_render=True; [setattr(o,'hide_render',True) for o in bpy.data.objects if o.parent==ph]; s.cam.d.sensor_fit='VERTICAL'; f=glow((1,.97,.92),2.6)
     def up(t):
-        angie_bed(a,0,3); c=E+P(-.13,-.50,.085); n=(E-c).normalized(); a.look(c,.8,tilt=5); a.eyes(c); a.expr(mouthSmile=.62,browInnerUp=.35,eyeWide=.25,eyeSquint=.1); a.arm('R',c+P(-.09,.07,-.12),P(-.6,.1,-1),P(.4,-.3,.8),n); lap(a,'L',0); setglow(f,c+P(.0,0,.06),n,2.6); s.cam.set(0,c,E+P(.01,0,-.055),29,E,5.6,0)
+        angie_bed(a,0,3); c=E+P(-.13,-.50,.085); n=(E-c).normalized(); a.look(c,.8,tilt=5); a.eyes(c); a.expr(mouthSmile=.62,browInnerUp=.30,eyeWide=.05,eyeSquint=.12); a.arm('R',c+P(-.09,.07,-.12),P(-.6,.1,-1),P(.4,-.3,.8),n); lap(a,'L',0); setglow(f,c+P(.0,0,.06),n,2.6); s.cam.set(0,c,E+P(.01,0,-.055),29,E,5.6,0)
     s.up=up
 def s03_vanity(s,sh):
     e,a,ph,g,cu=_w(s); br=s.prop(brush()); _vanity(a,0); E=eye(a); K.pose_phone(ph,VPH,P(0,.96,.27)); rest=P(-.52,-1.24,.772); s.img(ph,lambda t: f'{PLATE}/ui_angiecall.jpg')

@@ -50,17 +50,22 @@ def setup():
             shutil.copy(f'build/{w}.blend',K); [shutil.copy(f,KEEP) for f in glob.glob(f'out/cast/{w}_*.jpg')]
     for w in('angie','wendy'): shutil.copy(f'{K}/{w}.blend','build/')
     plates(cs)
+def screens_id(): return sig(*[f'film/{f}.py' for f in('shots','sets','ui','rigpose','kit','render','cast','characters')])
 def plates(cs):
-    ps=sig('film/shots.py','film/sets.py','film/ui.py','film/rigpose.py','film/kit.py')+cs; tar=f'{KEEP}/build/screens_{ps[:10]}_{cs}.tar'
-    if os.path.exists('build/plates/.ok'): return
-    if os.path.exists(tar): sh(['tar','-xf',tar,'-C','build/plates'],'screens_unpack'); open('build/plates/.ok','w').close(); return
-    say('Filming what appears on the phone screens (only once)'); F=os.path.abspath('out/plates'); sh([sys.executable,'film/ui.py','pages'],'pages')
+    ps=screens_id(); mark='build/plates/.ok'; tar=f'{KEEP}/build/screens_{ps[:10]}_{cs}.tar'
+    if os.path.exists(mark) and open(mark).read()==ps: return                 # made by exactly this version of the film
+    for old in ['build/plates/feed','build/plates/p_feed',mark]+glob.glob('build/plates/ui_*.jpg')+glob.glob('build/plates/p_*.jpg'):
+        shutil.rmtree(old) if os.path.isdir(old) else os.path.exists(old) and os.remove(old)
+    os.makedirs('build/plates/p_feed')
+    def done(): shutil.copy('build/plates/ui_selfie.jpg',f'{KEEP}/PHONE_selfie.jpg'); open(mark,'w').write(ps)
+    if os.path.exists(tar): sh(['tar','-xf',tar,'-C','build/plates'],'screens_unpack'); done(); return
+    say('Filming what appears on the phone screens (only once)'); F=os.path.abspath(f'out/plates_{ps}'); sh([sys.executable,'film/ui.py','pages'],'pages')
     for sid,n in(('p_photo',1),('p_selfie',1),('p_feed',120)):
         if not blender('film/render.py',[sid,1,n,1,'plate'],sid,env={'FRAMES':F}): stop(f'Please send Claude the file logs/{sid}.txt')
     for f in glob.glob(f'{F}/p_feed/*.jpg'): shutil.copy(f,'build/plates/p_feed/')
     for q in('p_photo','p_selfie'): shutil.copy(f'{F}/{q}/0001.jpg',f'build/plates/{q}.jpg')
     if not sh([sys.executable,'film/ui.py','screens'],'screens'): stop('Please send Claude the file logs/screens.txt')
-    sh(f'cd build/plates && tar -cf /tmp/s.tar feed *.jpg && cp /tmp/s.tar "{tar}"','screens_pack'); open('build/plates/.ok','w').close()
+    sh(f'cd build/plates && tar -cf /tmp/s.tar feed *.jpg && cp /tmp/s.tar "{tar}"','screens_pack'); done()
 def sound():
     w=f"{KEEP}/build/soundtrack_{sig('film/soundtrack.py','film/timeline.py','film/script.json')}.wav"
     if not os.path.exists(w):
@@ -71,7 +76,7 @@ def sound():
 # ------------------------------------------------------------------ test
 def test():
     from PIL import Image,ImageDraw,ImageFont
-    F=f"{KEEP}/test_{sig(*sorted(glob.glob('film/*.py')))}"; tb=T.table()
+    F=f"{KEEP}/test_{sig(*sorted(glob.glob('film/*.py')),'colab/run.py')}"; tb=T.table()
     for i,s in enumerate(tb): say(f"Test {i+1}/{len(tb)}: {s['id']}"); blender('film/render.py',[s['id'],1,s['frames'],max(1,s['frames']//3),'test'],'test_'+s['id'],r'MISSING|Error|NO SCREEN',{'FRAMES':F})
     ft=ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-Bold.ttf',22); out=[]
     for k in range(0,len(tb),6):
