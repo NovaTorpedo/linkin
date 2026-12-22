@@ -1,15 +1,16 @@
 """Builds the finished cast (film-grade skin, eyes, hair, fabric), saves build/cast.blend, renders close-ups and magazine portraits."""
 import bpy, sys, os, math, random, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import characters as C
+import characters as C, gpu
 from mathutils import Vector as V, noise
 MODE=sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'cast'
 os.makedirs('build/plates',exist_ok=True); os.makedirs('out/cast',exist_ok=True)
 C.CAST['angie'].update(hair='elvs_braided_rows',clothes=['mindfront_knitted_sweater_02','toigo_wool_pants','elvs_flatshoe_plain1'])
 C.CAST['angie']['macro'].update(weight=1.0,age=.215)
-C.CAST['angie']['targets'].update({'stomach/stomach-tone-decr':.5,'neck/neck-double-incr':.35,'head/head-age-decr':.3})
+C.CAST['angie']['targets'].update({'stomach/stomach-tone-decr':.5,'neck/neck-double-incr':.35,'head/head-age-decr':.45,'mouth/mouth-upperlip-volume-decr':.55,'mouth/mouth-lowerlip-volume-decr':.55,'mouth/mouth-scale-vert-decr':.35,'mouth/mouth-scale-horiz-decr':.2})
 C.CAST['wendy'].update(hair='elvs_hazel_hair',clothes=['mindfront_knitted_sweater_01','punkduck_female_tight_jeans','elvs_flatshoe_gemmed1'])
-C.CAST['wendy']['targets'].update({'head/head-age-decr':.25})
+C.CAST['wendy']['macro'].update(age=.232)
+C.CAST['wendy']['targets'].update({'head/head-age-decr':.55,'head/head-round':.25,'head/head-oval':.25,'cheek/l-cheek-bones-incr':.05,'cheek/r-cheek-bones-incr':.05,'cheek/l-cheek-volume-incr':.3,'cheek/r-cheek-volume-incr':.3,'mouth/mouth-upperlip-volume-decr':.7,'mouth/mouth-lowerlip-volume-decr':.7,'mouth/mouth-scale-vert-decr':.45,'mouth/mouth-scale-horiz-decr':.2})
 class G:
     """tiny node-graph helper"""
     def __init__(s,m): s.nt=m.node_tree; s.b=next(n for n in s.nt.nodes if n.type=='BSDF_PRINCIPLED')
@@ -52,15 +53,15 @@ def skin(body,sat=.92,val=1.25,lip=None,nail=None):
         blot=g.ramp(g.noise(P,17,5),.32,.70,(.84,.80,.80,1),(1.10,1.08,1.05,1)); c=g.mix('MULTIPLY',.75,c,blot)
         red=g.ramp(g.noise(P,42,3),.48,.72); c=g.mix('MIX',g.math('MULTIPLY',red,.07),c,(.42,.10,.07,1))
         spots=g.ramp(g.vor(P,190),.05,.13,(.62,.52,.48,1),(1,1,1,1)); c=g.mix('MULTIPLY',g.math('MULTIPLY',g.ramp(g.noise(P,24,2),.52,.66),.45),c,spots)
-        if kind=='lips' and lip: c=g.mix('MIX',.55,c,(*lip,1))
+        if kind=='lips' and lip: c=g.mix('MIX',.30,c,(*lip,1))
         if kind=='nail': c=(g.mix('MIX',.96 if nail else .35,c,(*(nail or (.62,.40,.34)),1)))
         g.l(c,g.b.inputs['Base Color'])
         pores=g.ramp(g.vor(P,1050),.02,.42); cells=g.ramp(g.vor(P,620,'DISTANCE_TO_EDGE'),0.,.16); fine=g.noise(P,2600,3); broad=g.noise(P,210,4)
-        h=g.math('ADD',g.math('MULTIPLY',pores,.50),g.math('MULTIPLY',cells,.42)); h=g.math('ADD',h,g.math('MULTIPLY',fine,.28)); h=g.math('ADD',h,g.math('MULTIPLY',broad,.55))
+        h=g.math('ADD',g.math('MULTIPLY',pores,.42),g.math('MULTIPLY',cells,.10)); h=g.math('ADD',h,g.math('MULTIPLY',fine,.28)); h=g.math('ADD',h,g.math('MULTIPLY',broad,.55))
         if kind=='lips': 
             sc=g.n('Mapping'); sc.inputs['Scale'].default_value=(1,.16,.16); g.l(P,sc.inputs['Vector']); h=g.math('ADD',g.math('MULTIPLY',g.noise(sc.outputs[0],820,2),1.5),g.math('MULTIPLY',fine,.2))
         if kind!='nail':
-            bp=g.n('Bump'); bp.inputs['Strength'].default_value=.62 if kind!='lips' else .7; bp.inputs['Distance'].default_value=.00042 if kind!='lips' else .0006; g.l(h,bp.inputs['Height']); g.l(bp.outputs[0],g.b.inputs['Normal'])
+            bp=g.n('Bump'); bp.inputs['Strength'].default_value=.34 if kind!='lips' else .4; bp.inputs['Distance'].default_value=.00042 if kind!='lips' else .0006; g.l(h,bp.inputs['Height']); g.l(bp.outputs[0],g.b.inputs['Normal'])
         ro=g.math('ADD',g.math('MULTIPLY',g.noise(P,75,4),.20),.44 if kind=='body' else (.26 if kind=='lips' else .12)); ro=g.math('SUBTRACT',ro,g.math('MULTIPLY',pores,-.05)); g.l(ro,g.b.inputs['Roughness'])
         g.set(Specular_IOR_Level=.42 if kind=='body' else .55,Subsurface_Weight=0. if kind=='nail' and nail else .16,Subsurface_Radius=(1.,.32,.16),Subsurface_Scale=.0075,Coat_Weight=0. if kind=='body' else (.18 if kind=='lips' else .8),Coat_Roughness=.22 if kind=='lips' else .06,Sheen_Weight=.05,Sheen_Roughness=.4)
         return m
@@ -70,7 +71,7 @@ def eyes(o):
     for m in o.data.materials:
         try:
             g=G(m); bc=g.b.inputs['Base Color']; 
-            if bc.links: s=bc.links[0].from_socket; g.l(g.mix('MULTIPLY',1.,s,(.86,.83,.80,1)),bc)
+            if bc.links: s=bc.links[0].from_socket; h=g.n('HueSaturation'); h.inputs['Saturation'].default_value=.55; g.l(s,h.inputs['Color']); g.l(g.mix('MULTIPLY',1.,h.outputs[0],(.84,.80,.74,1)),bc)
             g.set(Roughness=.32,Specular_IOR_Level=.4,Coat_Weight=1.,Coat_Roughness=.015,Coat_IOR=1.42,Subsurface_Weight=.05,Subsurface_Scale=.003)
         except StopIteration: print('eye shader unusual',[n.type for n in m.node_tree.nodes])
 def cloth(o,tint=None,keep=.0,weave=1500,sheen=.35,rough=.85,val=1.6,thread=.25):
@@ -111,6 +112,53 @@ def strands(name,surface,rig,count,length,curl,radius,color,up=.35,pick=None,see
     cu=bpy.data.hair_curves.new(name); cu.add_curves([NP]*count); cu.points.foreach_set('position',pos); cu.points.foreach_set('radius',rad)
     m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); h=nt.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='COLOR'; h.inputs['Color'].default_value=(*color,1); h.inputs['Roughness'].default_value=.32; h.inputs['Radial Roughness'].default_value=.45; h.inputs['Random Roughness'].default_value=.2; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(h.outputs[0],ou.inputs[0]); cu.materials.append(m)
     o=bpy.data.objects.new(name,cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); o.parent=rig; o.parent_type='BONE'; o.parent_bone='head'; bpy.context.view_layer.update(); o.matrix_world=__import__('mathutils').Matrix.Identity(4); return o
+def fade(o,k):
+    """thin out a painted hair card so it reads as shadow between real hairs"""
+    for m in o.data.materials:
+        try: g=G(m)
+        except StopIteration: continue
+        a=g.b.inputs['Alpha']
+        if a.links: g.l(g.math('MULTIPLY',a.links[0].from_socket,k),a)
+def browhair(name,parts,rig,count=900,seed=11):
+    """real eyebrow hairs as fine geometry; they copy the brow card's expressions so they still act"""
+    o=parts.get('Eyebrows')
+    if not o: return
+    fade(o,.35); me=o.data; mw=o.matrix_world; R=mw.to_3x3(); me.calc_loop_triangles(); rng=random.Random(seed); img=None
+    for m in me.materials:
+        for n in m.node_tree.nodes:
+            if n.type=='TEX_IMAGE' and n.image and n.image.channels==4: img=n.image
+    if not img or not me.uv_layers: print('NO BROW TEXTURE'); return
+    import numpy as np; w,h=img.size; px=np.empty(w*h*4,np.float32); img.pixels.foreach_get(px); al=px.reshape(h,w,4)[...,3]; uv=me.uv_layers.active.data
+    tr=list(me.loop_triangles); cum=[];a=0
+    for t in tr: a+=t.area; cum.append(a)
+    import bisect; roots=[]; tries=0
+    while len(roots)<count and tries<count*80:
+        tries+=1; t=tr[min(len(tr)-1,bisect.bisect(cum,rng.random()*a))]; u,v=rng.random(),rng.random()
+        if u+v>1: u,v=1-u,1-v
+        k=(1-u-v,u,v); q=sum((uv[l].uv*c for l,c in zip(t.loops,k)),uv[0].uv*0)
+        if al[int(q.y%1*(h-1)),int(q.x%1*(w-1))]>.25: roots.append((t,k))
+    if not roots: print('NO BROW ROOTS'); return
+    mid=sum(((mw@me.vertices[i].co).x for t,_ in roots for i in t.vertices))/(3*len(roots)); vs=[];fs=[];src=[]
+    for t,k in roots:
+        p=sum(((mw@me.vertices[i].co)*c for i,c in zip(t.vertices,k)),V()); n=(R@t.normal).normalized(); n=n if n.y<0 else -n
+        sd=1 if p.x>mid else -1; up=(V((0,0,1))-n*n.z).normalized(); out=(V((sd,0,0))-n*n.x*sd).normalized(); inner=max(0,1-abs(p.x-mid)/.022)
+        p=p+up*rng.gauss(0,.0011); d=(out*(1-.75*inner)+up*(.25+.8*inner)+n*.10+V((rng.gauss(0,.12),0,rng.gauss(0,.12)))).normalized(); L=rng.uniform(.0035,.0065); s=d.cross(n).normalized(); b=len(vs)
+        for j in range(4):
+            x=j/3; c=p+d*L*x+n*(.0004+.0006*math.sin(x*3.14))-up*(.0010*x*x); r=.000042*(1-.8*x)
+            for q in(s*r,(-s*.5+n*.87)*r,(-s*.5-n*.87)*r): vs.append(c+q); src.append((t,k))
+        for j in range(3):
+            for q in range(3): fs.append((b+j*3+q,b+j*3+(q+1)%3,b+(j+1)*3+(q+1)%3,b+(j+1)*3+q))
+    bm=bpy.data.meshes.new(name+'_browhair'); bm.from_pydata([tuple(v) for v in vs],[],fs); bm.polygons.foreach_set('use_smooth',[True]*len(fs)); b=bpy.data.objects.new(name+'_browhair',bm); bpy.context.scene.collection.objects.link(b)
+    m=bpy.data.materials.new(name+'_browhair'); m.use_nodes=True; i=m.node_tree.nodes['Principled BSDF'].inputs; i['Base Color'].default_value=(.014,.009,.007,1); i['Roughness'].default_value=.45; bm.materials.append(m)
+    if me.shape_keys:
+        b.shape_key_add(name='Basis'); ks=me.shape_keys.key_blocks; base=ks[0].data
+        for kb in ks[1:]:
+            d=[kb.data[j].co-base[j].co for j in range(len(base))]
+            if max((x.length for x in d),default=0)<1e-5: continue
+            nk=b.shape_key_add(name=kb.name,from_mix=False)
+            for j,(t,k) in enumerate(src): nk.data[j].co=vs[j]+R@sum((d[i]*c for i,c in zip(t.vertices,k)),V())
+    bpy.context.view_layer.update(); b.parent=rig; b.parent_type='BONE'; b.parent_bone='head'; bpy.context.view_layer.update(); b.matrix_world=__import__('mathutils').Matrix.Identity(4); parts['BrowHair']=b
+    if 'Eyelashes' in parts: fade(parts['Eyelashes'],.8 if name=='angie' else .7)
 def finish(name):
     body,rig,parts=C.build(name); bpy.context.view_layer.update()
     te=parts.get('Teeth')
@@ -123,8 +171,9 @@ def finish(name):
         extra+= [strands('angie_frizz',parts['Hair'],rig,5200,.016,9.,.000045,(.012,.008,.006),.55,lambda c,n:c.z>e.z-.01 and n.z>-.3),
                  strands('angie_babyhair',body,rig,1500,.017,5.,.00004,(.014,.009,.007),.12,lambda c,n:e.z+.052<c.z<e.z+.088 and c.y<e.y+.075 and n.y<.4,seed=5)]
     else:
-        skin(body,.92,1.75,lip=(.55,.10,.16),nail=(.86,.05,.28)); cloth(parts['c_mindfront_knitted_sweater_01'],(.95,.42,.55),val=1.5); cloth(parts['c_punkduck_female_tight_jeans'],None,thread=.2); hairmat(parts['Hair'],.30,(.92,.86,.80))
-        extra+= [strands('wendy_flyaway',parts['Hair'],rig,2600,.05,1.6,.00004,(.36,.18,.12),.35,lambda c,n:c.z>e.z-.05 and n.z>-.2,droop=.5)]
+        skin(body,.92,1.75,lip=(.42,.15,.16),nail=(.86,.05,.28)); cloth(parts['c_mindfront_knitted_sweater_01'],(.95,.42,.55),val=1.5); cloth(parts['c_punkduck_female_tight_jeans'],None,thread=.2); hairmat(parts['Hair'],.38,(.34,.24,.20))
+        extra+= [strands('wendy_flyaway',parts['Hair'],rig,1500,.028,1.2,.00003,(.05,.026,.018),.12,lambda c,n:c.z>e.z-.05 and n.z>-.2,droop=.7)]
+    browhair(name,parts,rig)
     for k in('Eyebrows','Eyelashes'):
         if k in parts:
             for m in parts[k].data.materials:
@@ -134,7 +183,7 @@ def finish(name):
     rig['meshes']=','.join(o.name for o in [body]+list(parts.values())); rig['extra']=','.join(o.name for o in extra if o)
     return body,rig,parts,e*sc
 def stage():
-    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=96; s.cycles.use_denoising=True; s.cycles.denoising_prefilter='ACCURATE'; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
+    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=96; s.cycles.use_denoising=True; gpu.setup(s); s.cycles.denoising_prefilter='ACCURATE'; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
     s.world=bpy.data.worlds.new('w'); s.world.use_nodes=True; b=s.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.10,.12,.17,1); b.inputs[1].default_value=.5
     cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera=cam; return s,cam
 def lights(t,k=1.):

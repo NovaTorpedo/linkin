@@ -34,14 +34,14 @@ def pages():
     T=['BARE\nBOLD','THE NEW\nGLOW','SOFT\nPOWER','LAGOS\nTO SEOUL','OWN\nTHE ROOM','LESS IS\nLUXE','AFTER\nDARK','VELVET\nHOUR']
     for i in range(8):
         im=m[(i*3+i//4)%4]; p=Image.new('RGB',(w,h),(247,243,238)); d=ImageDraw.Draw(p)
-        if i%3!=2: p.paste(cover(im,w,h,.3)); d=ImageDraw.Draw(p); d.multiline_text((48,h-300),T[i],font=ft('Black',104),fill='white',spacing=0); d.text((50,54),'DIVA · KITENE',font=ft('Bold',28),fill='white')
+        if i%3!=2: p.paste(cover(im,w,h,.3)); d=ImageDraw.Draw(p); d.multiline_text((48,h-300),T[i],font=ft('Black',104),fill='white',spacing=0); d.text((50,54),'DIVA · KITTENE',font=ft('Bold',28),fill='white')
         else: p.paste(cover(im,w-120,640,.3),(60,60)); d.multiline_text((60,730),T[i].replace('\n',' '),font=ft('Black',62),fill=(190,30,80)); [words(d,60+k*235,830,205,14) for k in range(3)]
         d.text((w-60,h-46),str(24+i),font=ft('Regular',24),fill='white' if i%3!=2 else (90,90,90),anchor='rm'); p.save(f'{PL}/page{i}.jpg',quality=93)
 def screens():
     os.makedirs(PL+'/feed',exist_ok=True); sel=Image.open(f'{PL}/p_selfie.jpg'); ph=Image.open(f'{PL}/p_photo.jpg'); dim=ImageEnhance.Brightness(sel).enhance(.62)
     for i,f in enumerate(sorted(glob.glob(PL+'/p_feed/*.jpg'))): call(cover(Image.open(f),W,H),'Wendy',f'00:{i//24+7:02d}',dim).save(f'{PL}/feed/{i+1:04d}.jpg',quality=88)
     call(cover(dim,W,H),'Angie','00:24',ph).save(PL+'/ui_angiecall.jpg',quality=90)
-    a=cover(ph,W,H,.4); shade(a,200,460); d=ImageDraw.Draw(a); bar(d,'6:47'); d.ellipse((36,100,108,172),fill=(220,120,150)); a.paste(cover(ph,64,64,.25),(40,104)); d.text((126,112),'wendy.wiya',font=ft('Bold',34),fill='white'); d.text((126,150),'Kitene City',font=ft('Regular',26),fill=(230,230,230)); d.text((40,H-210),'2,481 likes',font=ft('Bold',36),fill='white'); d.text((40,H-160),'wendy.wiya  born to slay',font=ft('Regular',34),fill='white'); d.text((40,H-108),'View all 312 comments',font=ft('Regular',28),fill=(200,200,200)); a.save(PL+'/ui_wendy.jpg',quality=93)
+    a=cover(ph,W,H,.4); shade(a,200,460); d=ImageDraw.Draw(a); bar(d,'6:47'); d.ellipse((36,100,108,172),fill=(220,120,150)); a.paste(cover(ph,64,64,.25),(40,104)); d.text((126,112),'wendy.wiya',font=ft('Bold',34),fill='white'); d.text((126,150),'Kittene City',font=ft('Regular',26),fill=(230,230,230)); d.text((40,H-210),'2,481 likes',font=ft('Bold',36),fill='white'); d.text((40,H-160),'wendy.wiya  born to slay',font=ft('Regular',34),fill='white'); d.text((40,H-108),'View all 312 comments',font=ft('Regular',28),fill=(200,200,200)); a.save(PL+'/ui_wendy.jpg',quality=93)
     c=cover(dim,W,H); shade(c,180,380); d=ImageDraw.Draw(c); bar(d,'6:48'); d.ellipse((W/2-64,H-230,W/2+64,H-102),outline='white',width=8); d.ellipse((W/2-50,H-216,W/2+50,H-116),fill='white'); c.save(PL+'/ui_selfcam.jpg',quality=92)
     b=cover(sel,W,H); g=b.copy(); shade(g,170,260); d=ImageDraw.Draw(g); bar(d,'6:48'); d.text((W/2,118),'Today  6:48 PM',font=ft('Bold',32),fill='white',anchor='mm')
     def bin_(d,x,y,c): d.rectangle((x-18,y-16,x+18,y+26),outline=c,width=5); d.line((x-27,y-18,x+27,y-18),fill=c,width=5); d.line((x-8,y-26,x+8,y-26),fill=c,width=5)

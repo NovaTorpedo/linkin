@@ -85,7 +85,7 @@ def s19_compare(s,sh):
 def s20_selfie(s,sh):
     e,a,ph,g,E=_bed(s,.55); s.img(ph,lambda t: f'{PLATE}/ui_selfcam.jpg'); fl=glow((1,.97,.92),0); s.lights=[fl]
     def up(t):
-        e['rain'](t); r=smooth(.1,1.0,t)*(1-.8*smooth(3.0,3.9,t)); angie_bed(a,t,8-5*r); c=V(lerp(E+P(-.02,-.30,-.20),E+P(-.13,-.44,.085),r)); n=(E-c).normalized(); a.look(c,.8,tilt=5*r); a.eyes(c); sm=keys(t,(.9,0.),(1.7,.72),(2.75,.72),(3.3,.0)); a.expr(mouthSmile=sm,cheekSquint=sm*.35,eyeWide=.25*r,browInnerUp=lerp(.55,.3,r),mouthFrown=.4*smooth(3.2,3.8,t),eyeSquint=.5*smooth(2.6,2.64,t)*(1-smooth(2.7,2.95,t)),jawOpen=.05*sm); a.blink(t,(2.72,)); a.hold_phone('R',c,n,Z,P(-.6,.1,-1),press=.8*smooth(2.4,2.58,t)*(1-smooth(2.7,2.9,t))); lap(a,'L',t); K.pose_phone(ph,c,n); f=1. if 2.58<=t<2.70 else 0.; setglow(g,c,n,1.4); setglow(fl,c+n*.004,n,34*f); s.cam.set(t,E+P(.40,-.80,-.02)+P(-.06,.05,0)*smooth(0,4,t),E+P(-.045,-.09,-.03),58,E+P(.02,-.05,0),2.2,.9,seed=12)
+        e['rain'](t); r=smooth(.1,1.0,t)*(1-.8*smooth(3.0,3.9,t)); angie_bed(a,t,8-5*r); c=V(lerp(E+P(-.02,-.30,-.20),E+P(-.08,-.29,.01),r)); n=(E-c).normalized(); a.look(c,.8,tilt=5*r); a.eyes(c); sm=keys(t,(.9,0.),(1.7,.72),(2.75,.72),(3.3,.0)); a.expr(mouthSmile=sm,cheekSquint=sm*.35,eyeWide=.25*r,browInnerUp=lerp(.55,.3,r),mouthFrown=.4*smooth(3.2,3.8,t),eyeSquint=.5*smooth(2.6,2.64,t)*(1-smooth(2.7,2.95,t)),jawOpen=.05*sm); a.blink(t,(2.72,)); a.hold_phone('R',c,n,Z,P(-.6,.1,-1),press=.8*smooth(2.4,2.58,t)*(1-smooth(2.7,2.9,t))); lap(a,'L',t); K.pose_phone(ph,c,n); f=1. if 2.58<=t<2.70 else 0.; setglow(g,c,n,1.4); setglow(fl,c+n*.004,n,34*f); s.cam.set(t,E+P(.40,-.80,-.02)+P(-.06,.05,0)*smooth(0,4,t),E+P(-.045,-.09,-.03),58,E+P(.02,-.05,0),2.2,.9,seed=12)
     s.up=up
 def s21_disgusting(s,sh):
     e,a,ph,g,E=_bed(s,.6); s.cuts=[2.3,4.25]; c0=E+P(0,-.29,-.17)
@@ -93,9 +93,10 @@ def s21_disgusting(s,sh):
     def up(t):
         e['rain'](t); angie_bed(a,t,12+3*smooth(2.5,4,t)); c=c0; n=(E+P(0,-.04,-.03)-c).normalized(); u=(Z-n*Z.dot(n)).normalized(); a.look(c,.75,tilt=-4,drop=3*smooth(3.2,4.2,t)); a.eyes(c); a.expr(browInnerUp=.75,browDown=.25,mouthFrown=.5,noseSneer=.45*smooth(2.4,2.8,t)*(1-smooth(3.4,4,t)),eyeSquint=.35,mouthPress=.4*smooth(3.5,4,t),mouthShrugLower=.35*smooth(3.4,4,t)); a.blink(t,(3.55,)); a.speak(sh,t,.8); a.hold_phone('R',c,n,Z,P(-.5,.2,-1))
         tap=smooth(4.35,4.52,t)*(1-smooth(4.62,4.85,t))+.6*smooth(.4,.62,t)*(1-smooth(1.5,1.8,t)); a.arm('L',c+n*(.075-.030*tap)+X*.11-u*lerp(.10,.13,smooth(4.2,4.5,t)),P(.8,.1,-1),V((-.70,-.12,.55)),-n); a.curl('L',[10,48,62,66],20); K.pose_phone(ph,c,n); setglow(g,c,n,(1.7 if t<4.8 else .35))
-        if t<2.3: s.cam.set(t,c+n*lerp(.27,.225,t/2.3)+u*.02,c,50,c,2.8,.35,seed=2)
+        sv=(E+P(-.21,-.03,.05)-c).normalized()
+        if t<2.3: s.cam.set(t,c+sv*lerp(.29,.245,t/2.3)+u*.02,c,50,c,2.8,.35,seed=2)
         elif t<4.25: s.cam.set(t,E+P(-.08,lerp(-.60,-.52,smooth(2.3,4.2,t)),-.05),E+P(0,0,-.02),80,E+P(0,-.06,0),1.8,.6,seed=6)
-        else: s.cam.set(t,c+n*lerp(.25,.33,smooth(4.7,6.5,t))+u*.02,c,50,c,2.8,.35,seed=2)
+        else: s.cam.set(t,c+sv*lerp(.26,.32,smooth(4.7,6.5,t))+u*.02,c,50,c,2.8,.35,seed=2)
     s.up=up
 def s22_dark(s,sh):
     e,a,ph,g,E=_bed(s,.92); s.img(ph,lambda t: f'{PLATE}/ui_empty.jpg' if t<1.2 else None); bolt=K.area('bolt',(-.1,2.6,2.6),(0,.2,.6),0,1.6,(.70,.80,1),1.2)
@@ -149,7 +150,7 @@ def s16_forced(s,sh):
 def s17_phonepov(s,sh):
     e,a,ph,g,E=_bath(s); ph.hide_render=True; [setattr(o,'hide_render',True) for o in bpy.data.objects if o.parent==ph]; g.data.energy=.8; B0=P(.12,.875,1.094)
     def up(t):
-        _sink(a,t,5); En=eye(a); sm=keys(t,(.1,.3),(.6,.6),(2.3,.5),(3.9,.35),(4.5,0.)); lk=V(lerp(SHELF,B0+P(0,0,.04),smooth(1.7,2.0,t)*(1-smooth(2.7,3.0,t)))); a.look(lk,.75); a.eyes(lk); a.expr(mouthSmile=sm,cheekSquint=.2*sm,browInnerUp=.45); a.blink(t); a.speak(sh,t,.85); sd=a.w(a.head('upperarm01.L')); r=smooth(1.6,2.15,t); bk=smooth(2.35,2.9,t); rest=sd+P(-.10,.06,-.42); hold=P(-.13,.46,1.06); w=V(lerp(V(lerp(rest,B0+P(-.03,-.105,.02),r)),hold,bk)); a.arm('L',w,P(-1,-.3,-.7),V(lerp(P(0,.3,-1),P(.25,.95,.05),r)).normalized(),V(lerp(P(1,0,0),P(.95,-.2,-.1),r)).normalized()); a.curl('L',[12+26*r]*4,8+14*r)
+        _sink(a,t,5); En=eye(a); sm=keys(t,(.1,.3),(.6,.6),(2.3,.5),(3.9,.35),(4.5,0.)); lk=V(lerp(SHELF,B0+P(0,0,.04),smooth(1.7,2.0,t)*(1-smooth(2.7,3.0,t)))); a.look(lk,.75); a.eyes(lk); a.expr(mouthSmile=sm,cheekSquint=.2*sm,browInnerUp=.45); a.blink(t); a.speak(sh,t,.85); sd=a.w(a.head('upperarm01.L')); r=smooth(1.6,2.15,t); bk=smooth(2.35,2.9,t); rest=sd+P(-.10,.06,-.42); hold=P(-.11,.47,1.20); w=V(lerp(V(lerp(rest,B0+P(-.03,-.105,.02),r)),hold,bk)); a.arm('L',w,P(-1,-.3,-.7),V(lerp(P(0,.3,-1),P(.25,.95,.05),r)).normalized(),V(lerp(P(1,0,0),P(.95,-.2,-.1),r)).normalized()); a.curl('L',[12+26*r]*4,8+14*r)
         gr=a.w(a.head('finger3-2.L')); wf,ff,nn=a.handframe('L'); s.bot.location=B0 if t<2.3 else gr+(a.W.to_3x3()@nn).normalized()*.026-P(0,0,.03); s.bot.rotation_quaternion=Quaternion((1,0,0),0); h=smooth(4.05,4.85,t); sr=a.w(a.head('upperarm01.R')); a.arm('R',V(lerp(sr+P(.10,.05,-.46),SHELF+P(.03,-.125,-.03),h)),P(1,-.2,-.8),V(lerp(P(0,.1,-1),P(-.10,.95,.25),h)).normalized(),V(lerp(P(-1,0,0),P(-.2,-.1,-1),h)).normalized()); a.curl('R',[6,40*h+14,52*h+14,56*h+14],10); s.cam.set(t,SHELF+P(0,-.012,.045),En+P(.03,0,-.07),25,En,5.6,.10,seed=2)
     s.up=up
 def s18_pill(s,sh):
@@ -226,28 +227,28 @@ def magazine():
     K.box('stk',(0,0,-.003),(.40,.275,.005),K.principled('paper',(.85,.83,.80),.6),.001).parent=r; return r,upd,fl
 MAG=P(1.15,.52,.725)
 def _bedw(a,t,lean=6): a.reset(); a.sit(1.15,.80,.545,.40); a.vary(t); a.bend(fwd=lean)
-def _magpose(m): n=P(0,.42,.91).normalized(); u=P(0,-1,0); u=(u-n*u.dot(n)).normalized(); r=u.cross(n); M=Matrix((r,u,n)).transposed(); m.location=MAG; m.rotation_quaternion=M.to_quaternion(); return r,u,n
+def _magpose(m,MAG=MAG): n=P(0,.42,.91).normalized(); u=P(0,-1,0); u=(u-n*u.dot(n)).normalized(); r=u.cross(n); M=Matrix((r,u,n)).transposed(); m.location=MAG; m.rotation_quaternion=M.to_quaternion(); return r,u,n
 def s07a_magazine(s,sh):
-    e,a,ph,g,cu=_w(s); m,pg,fl=magazine(); r,u,n=_magpose(m); tt=(.35,1.25,2.05); ph.location=(2.0,1.6,.6); _bedw(a,0,14); E=eye(a); K.area('mk',(.6,.2,1.9),MAG,16,.7,(1,.86,.76))
+    MAG=P(1.15,.37,.735); e,a,ph,g,cu=_w(s); m,pg,fl=magazine(); r,u,n=_magpose(m,MAG); tt=(.35,1.25,2.05); ph.location=(2.0,1.6,.6); _bedw(a,0,6); E=eye(a); K.area('mk',(.6,.2,1.9),MAG,16,.7,(1,.86,.76))
     def up(t):
-        _bedw(a,t,14); a.look(MAG,.9); a.eyes(MAG); a.blink(t); pg(t,tt); q=0.
+        _bedw(a,t,6); En=eye(a); a.look(MAG,.9); a.eyes(MAG); a.blink(t); pg(t,tt); q=0.
         for x in tt: q=max(q,smooth(x-.18,x,t)*(1-smooth(x+.40,x+.62,t)))
         ph_=0.
         for x in tt:
             if x-.02<=t<x+.5: ph_=smooth(x,x+.44,t)
-        th=ph_*math.pi; edge=MAG+r*(.185*math.cos(th)*(1 if q>.02 else 1))+n*(.185*math.sin(th)+.012)-u*.07; rest=MAG+r*.17-u*.10+n*.02; w=V(lerp(rest,edge,q)); a.arm('R',w+(P(0,.0,0)-u*.085+r*.03+n*.03),P(-1,.3,-.4),(u*.85-r*.35).normalized(),(-n*.8-r*.4*(1-ph_)).normalized()); a.curl('R',[14,20,26,30],16); a.arm('L',MAG-r*.215-u*.10+n*(-.012),P(1,.3,-.5),(u*.9+r*.3).normalized(),n); a.curl('L',12,-6); s.cam.set(t,V(lerp(MAG+P(.10,.30,.56),MAG+P(-.03,.22,.47),t/2.6)),MAG+P(0,-.0,.01),47,MAG,2.8,.8,seed=23)
+        th=ph_*math.pi; edge=MAG+r*(.185*math.cos(th)*(1 if q>.02 else 1))+n*(.185*math.sin(th)+.012)-u*.07; rest=MAG+r*.17-u*.10+n*.02; w=V(lerp(rest,edge,q)); a.arm('R',w+(P(0,.0,0)-u*.085+r*.03+n*.03),P(-1,.3,-.4),(u*.85-r*.35).normalized(),(-n*.8-r*.4*(1-ph_)).normalized()); a.curl('R',[14,20,26,30],16); a.arm('L',MAG-r*.215-u*.10+n*(-.012),P(1,.3,-.5),(u*.9+r*.3).normalized(),n); a.curl('L',12,-6); s.cam.set(t,V(lerp(E+P(.05,-.13,.02),E+P(-.02,-.15,-.05),t/2.6)),MAG+P(0,.0,.01),44,MAG,2.8,.8,seed=23)
     s.up=up
 def s07b_honest(s,sh):
     e,a,ph,g,cu=_w(s); m,pg,fl=magazine(); r,u,n=_magpose(m); pg(3,(0,.1,.2)); s.img(ph,lambda t: f'{PLATE}/ui_angiecall.jpg'); _bedw(a,0,8); E=eye(a)
     def up(t):
-        _bedw(a,t,8); En=eye(a); c=En+P(.135,-.075,-.135); nn=P(-.45,-.75,.35).normalized(); cam=E+P(-.30,-1.02,-.05); k=smooth(.5,.9,t)*(1-smooth(2.3,2.8,t)); lk=V(lerp(MAG,cam+P(.1,0,0),k)); a.look(lk,.8,tilt=-7); a.eyes(lk); a.expr(browOuterUp=.55*k,mouthSmile=.2+.25*smooth(1.6,2.1,t),browInnerUp=.35*k,mouthShrugLower=.35*smooth(2.2,2.5,t)); a.blink(t,(.55,)); a.speak(sh,t); a.hold_phone('L',c,nn,P(-.2,.1,1),P(1,.0,-.8)); K.pose_phone(ph,c,nn,P(-.2,.1,1)); a.arm('R',MAG+r*.19-u*.13+n*.035,P(-1,.3,-.4),(u*.9-r*.3).normalized(),-n); a.curl('R',14,10); s.cam.set(t,cam+P(.10,.06,0)*(t/3.2),E+P(.02,0,-.11),62,E+P(0,-.06,0),2.0,1.,seed=24)
+        _bedw(a,t,8); En=eye(a); c=En+P(.135,-.075,-.135); nn=P(-.45,-.75,.35).normalized(); cam=E+P(-.30,-1.02,-.05); k=smooth(.5,.9,t)*(1-smooth(2.3,2.8,t)); lk=V(lerp(MAG,cam+P(.1,0,0),k)); a.look(lk,.8,tilt=-7); a.eyes(lk); a.expr(browOuterUp=.55*k,mouthSmile=.2+.25*smooth(1.6,2.1,t),browInnerUp=.35*k,mouthShrugLower=.35*smooth(2.2,2.5,t)); a.blink(t,(.55,)); a.speak(sh,t); a.hold_phone('L',c,nn,P(-.2,.1,1),P(1,.0,-.8)); K.pose_phone(ph,c,nn,P(-.2,.1,1)); a.arm('R',MAG+r*.19-u*.13+n*.035,P(-1,.3,-.4),(u*.9-r*.3).normalized(),-n); a.curl('R',14,10); s.cam.set(t,cam+P(.10,.06,0)*(t/3.2),En+P(.03,0,-.075),52,E+P(0,-.06,0),2.0,1.,seed=24)
     s.up=up
 HL=P(.80,.86,.578)
 def _hero(s): h=s.prop(K.heel('hero',K.principled('hotpink',(.92,.05,.32),.10,coat=1.,sheen=.0),K.principled('sole',(.75,.5,.25),.35))); h.rotation_mode='QUATERNION'; return h
 def s08a_heel(s,sh):
     e,a,ph,g,cu=_w(s); h=_hero(s); _bedw(a,0,8); q0=Quaternion((0,0,1),math.radians(38)); ph.location=(2.0,1.6,.6); K.area('hk',(.1,.2,1.5),HL,7,.35,(1,.9,.82)); ti=K.area('hr',(1.3,1.5,1.2),HL,8,.3,(1,.45,.65))
     def up(t):
-        _bedw(a,t,9); a.bend(side=-6*smooth(.3,1.1,t)); r=smooth(.35,1.25,t); l=smooth(1.6,2.4,t); p=HL+P(-.03,-.05,.16)*l; h.location=p; h.rotation_quaternion=q0@Quaternion((1,0,0),-.35*l); top=p+q0@P(0,.085,.105); a.look(HL,.9); a.eyes(HL); a.blink(t); start=a.w(a.head('upperarm01.R'))+P(-.05,-.22,-.22); a.arm('R',V(lerp(start,top+P(.035,.055,.075),r)),P(-1,.35,.1),V(lerp(P(-.2,-.8,-.4),P(-.35,-.45,-.80),r)).normalized(),V(lerp(P(0,0,-1),P(.45,-.80,.0),r)).normalized()); a.curl('R',12+24*smooth(1.0,1.45,t),6+20*smooth(1.0,1.45,t)); a.arm('L',a.w(a.head('spine05'))+P(.17,-.24,.12),P(1,.4,-.3),P(-.3,-.9,-.1),P(0,0,-1)); a.curl('L',14,8); s.cam.set(t,HL+P(-.36,-.42,.10)+P(.05,.0,.02)*(t/2.4),HL+P(.0,-.0,.055+.05*l),70,HL+P(-.02,-.04,.05),2.6,.8,seed=25)
+        _bedw(a,t,9); a.bend(side=-6*smooth(.3,1.1,t)); r=smooth(.35,1.25,t); l=smooth(1.6,2.4,t); p=HL+P(-.03,-.05,.16)*l; h.location=p; h.rotation_quaternion=q0@Quaternion((1,0,0),-.35*l); top=p+q0@P(0,.085,.105); a.look(HL,.9); a.eyes(HL); a.blink(t); start=a.w(a.head('upperarm01.R'))+P(-.05,-.22,-.22); a.arm('R',V(lerp(start,top+P(.035,.055,.075),r)),P(-1,.35,.1),V(lerp(P(-.2,-.8,-.4),P(-.35,-.45,-.80),r)).normalized(),V(lerp(P(0,0,-1),P(.45,-.80,.0),r)).normalized()); a.curl('R',12+24*smooth(1.0,1.45,t),6+20*smooth(1.0,1.45,t)); a.arm('L',a.w(a.head('spine05'))+P(.17,-.24,.12),P(1,.4,-.3),P(-.3,-.9,-.1),P(0,0,-1)); a.curl('L',14,8); s.cam.set(t,HL+P(-.36,-.42,.10)+P(.05,.0,.02)*(t/2.4),HL+P(.0,-.0,.050+.155*l),52,HL+P(-.02,-.04,.05),2.6,.8,seed=25)
     s.up=up
 def s08b_slay(s,sh):
     e,a,ph,g,cu=_w(s); h=_hero(s); _bedw(a,0,4); E=eye(a); s.img(ph,lambda t: f'{PLATE}/ui_angiecall.jpg')
@@ -263,7 +264,7 @@ def s10_nails(s,sh):
 def s12_everyone(s,sh):
     e,a,ph,g,cu=_w(s); _std(a,0,.25,.35); E=eye(a); s.img(ph,lambda t: f'{PLATE}/ui_angiecall.jpg')
     def up(t):
-        b=abs(math.sin(t*6.5))*.022*(1-smooth(1.2,2.0,t)); a.reset(); a.place(.25,.35,b,6*math.sin(t*1.2)); a.vary(t); a.bend(side=2.5*math.sin(t*2.1)); a.stand(); En=eye(a); c=En+P(-.13,-.37,-.10); n=(En-c).normalized(); a.look(c,.75,tilt=6*math.sin(t*2.2)); a.eyes(c); y=smooth(.1,.4,t); a.expr(mouthSmile=.72*y,cheekSquint=.45*y,browOuterUp=.65*y,eyeWide=.45*y*(1-smooth(2,3,t)),browInnerUp=.35); a.blink(t); a.speak(sh,t,1.1); a.hold_phone('R',c,n,Z,P(-.7,.2,-1)); q=smooth(0,.35,t); q2=smooth(1.8,2.3,t); w=V(lerp(En+P(.30,-.22,-.12+.03*math.sin(t*11)),En+P(.08,-.13,-.24),q2)); a.arm('L',w,P(.9,.3,-.9),V(lerp(P(.35,-.2,.9),P(-.75,.1,.45),q2)).normalized(),V(lerp(P(-.5,-.8,.1),P(-.1,.95,.0),q2)).normalized()); a.curl('L',[8,10,12,14],5); K.pose_phone(ph,c,n); setglow(g,c,n,.4); an=lerp(-.35,.28,smooth(0,4.6,t)); s.cam.set(t,E+P(math.sin(an)*1.18,-math.cos(an)*1.18,-.03),E+P(.0,0,-.10),50,En+P(0,-.05,0),2.0,1.2,seed=28)
+        b=abs(math.sin(t*6.5))*.022*(1-smooth(1.2,2.0,t)); a.reset(); a.place(.25,.35,b,6*math.sin(t*1.2)); a.vary(t); a.bend(side=2.5*math.sin(t*2.1)); a.stand(); En=eye(a); c=En+P(-.20,-.33,-.17); n=(En-c).normalized(); a.look(c,.75,tilt=6*math.sin(t*2.2)); a.eyes(c); y=smooth(.1,.4,t); a.expr(mouthSmile=.72*y,cheekSquint=.45*y,browOuterUp=.65*y,eyeWide=.45*y*(1-smooth(2,3,t)),browInnerUp=.35); a.blink(t); a.speak(sh,t,1.1); a.hold_phone('R',c,n,Z,P(-.7,.2,-1)); q=smooth(0,.35,t); q2=smooth(1.8,2.3,t); w=V(lerp(En+P(.30,-.22,-.12+.03*math.sin(t*11)),En+P(.08,-.13,-.24),q2)); a.arm('L',w,P(.9,.3,-.9),V(lerp(P(.35,-.2,.9),P(-.75,.1,.45),q2)).normalized(),V(lerp(P(-.5,-.8,.1),P(-.1,.95,.0),q2)).normalized()); a.curl('L',[8,10,12,14],5); K.pose_phone(ph,c,n); setglow(g,c,n,.4); an=lerp(-.06,.42,smooth(0,4.6,t)); s.cam.set(t,E+P(math.sin(an)*1.18,-math.cos(an)*1.18,-.03),E+P(.0,0,-.10),50,En+P(0,-.05,0),2.0,1.2,seed=28)
     s.up=up
 def s13_curtains(s,sh):
     e,a,ph,g,cu=_w(s); K.pose_phone(ph,P(-.86,2.885,.632),P(0,-.94,.34)); S.rainglass('wg',(-1.30,3.03,1.45),(1.66,1.76),drops=520,seed=9); r=S.rainfall('wr',-3.2,.6,3.2,4.6,0,3.2,700,0,8.5,seed=6); [setattr(o,'visible_camera',False) for o in bpy.data.objects if o.name.startswith('wall+y')] if False else None; _std(a,0,-1.30,2.44,180); E=eye(a); K.area('face',(-1.9,4.0,2.2),E,15,.9,(.60,.70,1.))
@@ -271,7 +272,7 @@ def s13_curtains(s,sh):
         o=smooth(.30,1.35,t); r(t); cu(o,t); a.reset(); a.place(-1.30,2.44,0,180); a.vary(t); a.bend(fwd=2+3*smooth(2,3,t)); a.stand(); En=eye(a); hx=.07+.57*o; dn=smooth(1.6,2.4,t)
         for sd,sg in(('L',-1),('R',1)): 
             w=V(lerp(P(-1.30+sg*hx,2.795,1.42),P(-1.30+sg*.20,2.80,.62) if sg<0 else En+P(.20,.24,-.27+.02*math.sin(t*5)),dn)); a.arm(sd,w,P(sg,-.4,-.7),V(lerp(P(0,.45,.9),P(0,.95,-.1) if sg<0 else P(.25,.5,.75),dn)).normalized(),V(lerp(P(-sg*.85,.45,0),P(0,0,-1) if sg<0 else P(-.5,.3,.8),dn)).normalized()); a.curl(sd,lerp(42,12,dn),lerp(20,8,dn))
-        lk=V(lerp(P(-1.3,4.6,1.35),P(-.95,3.1,.85),smooth(2.4,2.8,t)*(1-smooth(3.3,3.7,t)))); a.look(lk,.8,tilt=6*smooth(1.8,2.4,t)); a.eyes(lk); a.expr(browInnerUp=.75*smooth(.8,1.4,t),browDown=.2,mouthFrown=.18,mouthSmile=.22*smooth(3.9,4.5,t)); a.blink(t); a.speak(sh,t); s.cam.set(t,V(lerp(P(-1.12,4.55,1.42),P(-1.24,4.02,E.z+.02),smooth(.2,5.4,t))),V(lerp(P(-1.3,2.8,1.38),E+P(0,0,-.07),smooth(.6,2.,t))),lerp(38,50,smooth(.5,5.4,t)),En+P(0,.05,0),2.6,.9,seed=29)
+        lk=V(lerp(P(-1.3,4.6,1.35),P(-.95,3.1,.85),smooth(2.4,2.8,t)*(1-smooth(3.3,3.7,t)))); a.look(lk,.8,tilt=6*smooth(1.8,2.4,t)); a.eyes(lk); a.expr(browInnerUp=.75*smooth(.8,1.4,t),browDown=.2,mouthFrown=.18,mouthSmile=.22*smooth(3.9,4.5,t)); a.blink(t); a.speak(sh,t); s.cam.set(t,V(lerp(P(-.50,4.50,1.42),P(-.74,4.02,E.z+.02),smooth(.2,5.4,t))),V(lerp(P(-1.3,2.8,1.38),E+P(0,0,-.07),smooth(.6,2.,t))),lerp(38,50,smooth(.5,5.4,t)),En+P(0,.05,0),2.6,.9,seed=29)
     s.up=up
 def s15_hair(s,sh):
     e,a,ph,g,cu=_w(s); _std(a,0,-.15,.45); E=eye(a); s.img(ph,lambda t: f'{PLATE}/ui_angiecall.jpg'); K.area('hrim',(-.9,1.5,2.1),E,16,.4,(1,.80,.66))

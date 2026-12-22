@@ -15,7 +15,7 @@ def font(names,s,wght=None):
     return ImageFont.load_default(s)
 CZ=['build/fonts/Cinzel.ttf']; LA='/usr/share/fonts/truetype/lato/Lato-%s.ttf'
 yy,xx=np.mgrid[0:H,0:W]; VIG=(1-.30*np.clip(((xx/W-.5)**2*2.0+(yy/H-.5)**2*1.5)*1.55,0,1)**1.25)[...,None].astype(np.float32)
-GR=[rng.standard_normal((H+64,W+64)).astype(np.float32) for _ in range(6)]; GR=[(np.asarray(Image.fromarray(g).filter(ImageFilter.GaussianBlur(.7))))*1.9 for g in GR]
+GR=[rng.standard_normal((H+64,W+64)).astype(np.float32) for _ in range(6)]; _b=lambda g,x:.24*np.roll(g,1,x)+.52*g+.24*np.roll(g,-1,x); GR=[_b(_b(g,0),1)*2.4 for g in GR]
 LOOK=dict(city=((.97,1.,1.05),(1.03,1.,.95)),angie=((.93,1.,1.07),(1.05,1.,.93)),bath=((.94,1.03,1.03),(1.01,1.01,.95)),wendy=((1.0,.97,1.02),(1.05,1.,.96)))
 def grade(a,k,i):
     lo,hi=LOOK[k]; l=a.mean(2,keepdims=True); a=a*(np.array(lo,np.float32)*(1-l)+np.array(hi,np.float32)*l); a=np.clip(a,0,1); a=a*(1-.16)+.16*(a*a*(3-2*a)); a=a*VIG; a=.012+a*.988
@@ -54,7 +54,7 @@ def srt(p):
             w=T.words(l); o.append(f"{n}\n{f(s['start']+q+w[0]['s'])} --> {f(s['start']+q+w[-1]['e']+.45)}\n{'WENDY' if l[0]=='w' else 'ANGIE'}: {T.SCRIPT[l]['text']}\n"); n+=1
     open(p,'w',encoding='utf8').write('\n'.join(o))
 srt(OUT[:-4]+'.srt'); tb=T.table(); total=sum(s['frames'] for s in tb)+round((T.BLACK+T.CARD)*T.FPS)
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(T.FPS),'-i','-','-i',SND,'-i',OUT[:-4]+'.srt','-map','0:v','-map','1:a','-map','2:s','-vf',f'pad={W}:{VH}:0:{(VH-H)//2}:black,format=yuv420p','-c:v','libx264','-preset','slow','-crf','17','-profile:v','high','-c:a','aac','-b:a','256k','-c:s','mov_text','-metadata:s:s:0','language=eng','-movflags','+faststart','-t',f'{total/T.FPS:.3f}',OUT],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(T.FPS),'-i','-','-i',SND,'-i',OUT[:-4]+'.srt','-map','0:v','-map','1:a','-map','2:s','-vf',f'pad={W}:{VH}:0:{(VH-H)//2}:black,format=yuv420p','-c:v','libx264','-preset','veryfast' if 'draft' in sys.argv else 'slow','-crf','23' if 'draft' in sys.argv else '17','-profile:v','high','-c:a','aac','-b:a','256k','-c:s','mov_text','-metadata:s:s:0','language=eng','-movflags','+faststart','-t',f'{total/T.FPS:.3f}',OUT],stdin=subprocess.PIPE)
 put=lambda a:p.stdin.write((np.clip(a,0,1)*255+.5).astype(np.uint8).tobytes()); miss=[]; last=None; prev=None
 for s in tb:
     for i in range(1,s['frames']+1):

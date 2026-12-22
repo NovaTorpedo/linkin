@@ -1,4 +1,4 @@
-"""Downloads the CC0 Poly Haven models, textures and skies used by the sets (runs on GitHub)."""
+"""Downloads the CC0 Poly Haven models, textures and skies used by the sets (runs on Colab)."""
 import json,os,urllib.request,concurrent.futures as F,hashlib
 PH=os.path.expanduser('~/toolchain/ph'); UA={'User-Agent':'blender-render-script/1.0'}
 MODELS='painted_wooden_nightstand desk_lamp_arm_01 potted_plant_02 potted_plant_04 book_encyclopedia_set_01 alarm_clock_01 SchoolDesk_01 SchoolChair_01 wicker_basket_01 standing_picture_frame_01 standing_picture_frame_02 hanging_picture_frame_01 fancy_picture_frame_01 ornate_mirror_01 Chandelier_03 modern_arm_chair_01 Ottoman_01 ceramic_vase_01 brass_vase_01 potted_plant_01 GothicCommode_01 ClassicNightstand_01 painted_wooden_stool chinese_stool exterior_aircon_unit street_lamp_01 covered_car painted_wooden_shelves stationery_supplies multi_cleaner_bottle rubber_duck_toy throw_pillows_01 ceiling_fan wall_clock'.split()
@@ -29,5 +29,5 @@ def tex(n):
 def hdr(n):
     try: f=files(n)['hdri']['2k']['hdr']; save(f['url'],f'{PH}/hdr/{n}.hdr',f['md5'])
     except Exception as e: print('HDR FAIL',n,e)
-with F.ThreadPoolExecutor(8) as ex: list(ex.map(lambda a:a[0](a[1]),[(model,m) for m in MODELS]+[(tex,t) for t in TEX]+[(hdr,h) for h in HDR]))
+with F.ThreadPoolExecutor(8) as ex: list(ex.map(lambda a:a[0](a[1]),[(model,m) for m in MODELS]+([] if os.environ.get('ONLY')=='models' else [(tex,t) for t in TEX]+[(hdr,h) for h in HDR])))
 print('fetched',sum(len(f) for _,_,f in os.walk(PH)),'files')
