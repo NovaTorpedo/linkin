@@ -1,0 +1,19 @@
+name: Soundtrack
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: ['film/soundtrack.py','film/timeline.py','film/script.json','audio/**','.github/workflows/audio.yml']}
+permissions: {contents: write}
+concurrency: {group: audio, cancel-in-progress: true}
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy; mkdir -p out/a
+          (time python3 film/soundtrack.py out/soundtrack.wav) > out/a/log.txt 2>&1 || true
+          ffmpeg -v error -y -i out/soundtrack.wav -b:a 160k out/a/soundtrack.mp3
+          ffmpeg -hide_banner -i out/soundtrack.wav -af ebur128=peak=true -f null - 2>&1 | tail -14 >> out/a/log.txt
+          ffmpeg -v error -y -i out/soundtrack.wav -lavfi showspectrumpic=s=1600x500:legend=0:scale=log out/a/spectrum.png; cat out/a/log.txt
+          cd out/a; git init -q -b previews-audio; git add -A; git -c user.name=render-bot -c user.email=render-bot@users.noreply.github.com commit -qm "audio $GITHUB_SHA"; git push -f "https://x-access-token:${{github.token}}@github.com/$GITHUB_REPOSITORY.git" previews-audio
