@@ -1,0 +1,43 @@
+wrote out/soundtrack.wav 125.86 s  RMS dB -20.0 {'vox': np.float32(-25.1), 'music': np.float32(-23.8), 'amb': np.float32(-36.0), 'fx': np.float32(-37.6)}
+s01_aerial -20.5 vox -180.0 mus -24.2 amb -27.5 fx -180.0
+s02_phone -20.5 vox -24.4 mus -40.5 amb -35.1 fx -38.5
+s03_vanity -17.7 vox -21.4 mus -35.1 amb -57.7 fx -39.8
+s04_weight -17.5 vox -21.3 mus -35.3 amb -56.2 fx -36.2
+s05_silence -22.3 vox -28.5 mus -29.5 amb -34.5 fx -52.7
+s06_sweater -24.8 vox -179.0 mus -28.0 amb -35.5 fx -38.3
+s07a_magazine -25.0 vox -180.0 mus -30.4 amb -56.4 fx -29.2
+s07b_honest -18.3 vox -22.0 mus -34.8 amb -58.7 fx -180.0
+s08a_heel -26.7 vox -143.8 mus -31.1 amb -58.7 fx -31.6
+s08b_slay -17.9 vox -21.6 mus -35.3 amb -58.2 fx -180.0
+s09_doorway -19.2 vox -23.4 mus -33.6 amb -44.7 fx -34.0
+s10_nails -18.5 vox -22.1 mus -35.6 amb -58.3 fx -180.0
+s11_tap -20.6 vox -25.5 mus -35.2 amb -44.8 fx -29.8
+s12_everyone -17.3 vox -20.9 mus -35.3 amb -58.5 fx -180.0
+s13_curtains -17.7 vox -21.7 mus -34.5 amb -58.4 fx -32.1
+s14_try -23.2 vox -28.7 mus -30.7 amb -44.8 fx -56.9
+s15_hair -17.6 vox -21.4 mus -35.9 amb -58.3 fx -180.0
+s16_forced -20.0 vox -24.5 mus -29.2 amb -44.9 fx -180.0
+s17_phonepov -18.7 vox -22.4 mus -40.3 amb -44.7 fx -39.8
+s18_pill -23.6 vox -180.0 mus -26.2 amb -44.6 fx -34.8
+s19_compare -24.2 vox -180.0 mus -27.0 amb -35.4 fx -52.5
+s20_selfie -24.9 vox -180.0 mus -28.3 amb -35.5 fx -35.5
+s21_disgusting -21.5 vox -35.4 mus -24.2 amb -35.4 fx -40.4
+s22_dark -26.3 vox -180.0 mus -33.3 amb -30.5 fx -40.3
+
+real	0m43.134s
+user	0m40.517s
+sys	0m2.896s
+[Parsed_ebur128_0 @ 0x56166a0a6c00] Summary:
+
+  Integrated loudness:
+    I:         -16.1 LUFS
+    Threshold: -26.9 LUFS
+
+  Loudness range:
+    LRA:         9.1 LU
+    Threshold: -36.8 LUFS
+    LRA low:   -22.7 LUFS
+    LRA high:  -13.6 LUFS
+
+  True peak:
+    Peak:       -1.5 dBFS
