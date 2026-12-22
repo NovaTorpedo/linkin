@@ -68,12 +68,20 @@ def skin(body,sat=.92,val=1.25,lip=None,nail=None):
     B=make(body.name+'_skin','body'); L=make(body.name+'_lips','lips'); N=make(body.name+'_nail','nail')
     for i,m in enumerate(body.data.materials): body.data.materials[i]=L if 'lips' in m.name else N if 'fingernails' in m.name else B
 def eyes(o):
-    for m in o.data.materials:
-        try:
-            g=G(m); bc=g.b.inputs['Base Color']; 
-            if bc.links: s=bc.links[0].from_socket; h=g.n('HueSaturation'); h.inputs['Saturation'].default_value=.75; g.l(s,h.inputs['Color']); ga=g.n('Gamma'); ga.inputs['Gamma'].default_value=2.1; g.l(h.outputs[0],ga.inputs['Color']); g.l(g.mix('MULTIPLY',1.,ga.outputs[0],(.98,.92,.84,1)),bc)
-            g.set(Roughness=.32,Specular_IOR_Level=.4,Coat_Weight=1.,Coat_Roughness=.015,Coat_IOR=1.42,Subsurface_Weight=.05,Subsurface_Scale=.003)
-        except StopIteration: print('eye shader unusual',[n.type for n in m.node_tree.nodes])
+    """matt eyeball and iris inside, one clear wet cornea outside: highlights sit on the convex surface as in a real eye"""
+    import numpy as np; me=o.data; img=None
+    for m in list(me.materials):
+        g=G(m); bc=g.b.inputs['Base Color']; img=next(n.image for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image)
+        s=bc.links[0].from_socket; h=g.n('HueSaturation'); h.inputs['Saturation'].default_value=.80; g.l(s,h.inputs['Color']); ga=g.n('Gamma'); ga.inputs['Gamma'].default_value=1.3; g.l(h.outputs[0],ga.inputs['Color']); g.l(g.mix('MULTIPLY',1.,ga.outputs[0],(.96,.91,.85,1)),bc)
+        g.set(Roughness=.65,Specular_IOR_Level=.08,Coat_Weight=0.,Subsurface_Weight=.05,Subsurface_Scale=.003)
+    w,hh=img.size; px=np.empty(w*hh*4,np.float32); img.pixels.foreach_get(px); al=px.reshape(hh,w,4)[...,3]; uv=me.uv_layers.active.data
+    c=bpy.data.materials.new(o.name+'_cornea'); c.use_nodes=True; nt=c.node_tree; nt.nodes.clear(); N=lambda t:nt.nodes.new('ShaderNode'+t); ou,mx,fr,tr,gl=N('OutputMaterial'),N('MixShader'),N('Fresnel'),N('BsdfTransparent'),N('BsdfGlossy'); fr.inputs['IOR'].default_value=1.40; gl.inputs['Roughness'].default_value=.03
+    nt.links.new(fr.outputs[0],mx.inputs[0]); nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(gl.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],ou.inputs[0]); me.materials.append(c); k=len(me.materials)-1; n=0
+    for p in me.polygons:
+        q=[uv[i].uv for i in p.loop_indices]; u,v=sum(x.x for x in q)/len(q),sum(x.y for x in q)/len(q)
+        if al[int(v%1*(hh-1)),int(u%1*(w-1))]<.1: p.material_index=k; n+=1
+        p.use_smooth=True
+    print('CORNEA faces',n,'of',len(me.polygons))
 def cloth(o,tint=None,keep=.0,weave=1500,sheen=.35,rough=.85,val=1.6,thread=.25):
     o.add_rest_position_attribute=True
     for m in o.data.materials:

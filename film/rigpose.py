@@ -139,7 +139,7 @@ class Actor:
         for i,sp in enumerate((.16,.05,-.05,-.16)):                          # fingers lie flat behind the phone; only the tips wrap past its far edge
             d=(f+(u*.6+side*.8)*sp).normalized()
             for j,k in((1,.01),(2,.02),(3,.05)): s.point(f'finger{i+2}-{j}.{sd}',d+n*k)
-        for j,d in((1,u*.66+side*.46+n*.75),(2,u*.72+side*.08+n*.85),(3,u*(.88-.25*press)-side*(.38+.35*press)+n*(.22-.2*press))): s.point(f'finger1-{j}.{sd}',d)
+        for j,d in((1,u*.66+side*.26+n*.80),(2,u*.72-side*.22+n*.72),(3,u*(.80-.2*press)-side*(.62+.25*press)+n*(.12-.1*press))): s.point(f'finger1-{j}.{sd}',d)
     def vary(s,t,k=1.):
         """life: breathing and tiny postural drift"""
         s.bend(fwd=(.7*math.sin(t*1.75)+1.2*wob(t,3,.4))*k,side=1.3*wob(t,5,.33)*k,twist=1.4*wob(t,9,.3)*k)

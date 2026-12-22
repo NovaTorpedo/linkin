@@ -56,7 +56,7 @@ def rainfall(name,x0,x1,y0,y1,z0,z1,n,frames,speed=8.5,wind=.6,r=.0011,L=.16,see
     return upd
 # ------------------------------------------------------------------ ANGIE'S BEDROOM
 def angie(scene_t=0.,dark=0.):
-    wl=pbr('a_wall','worn_plaster_wall',1.6,(.62,.70,.72)); fl=pbr('a_floor','concrete_floor_02',1.5,(.62,.50,.44)); W=room(-1.75,1.75,-2.3,1.25,2.55,wl,fl,P('a_ceil',(.55,.55,.53),.9),[('+y',-.75,.55,1.12,2.12)])
+    wl=pbr('a_wall','beige_wall_001',1.7,(.36,.46,.48),flat=True); fl=pbr('a_floor','concrete_floor_02',1.5,(.62,.50,.44)); W=room(-1.75,1.75,-2.3,1.25,2.55,wl,fl,P('a_ceil',(.55,.55,.53),.9),[('+y',-.75,.55,1.12,2.12)])
     fr=P('a_frame',(.16,.13,.10),.5); 
     for x in(-.75,-.10,.55): box('mull',(x,1.27,1.62),(.045,.05,1.0),fr)
     for z in(1.12,2.12): box('mull',(-.10,1.27,z),(1.34,.05,.05),fr)
@@ -110,7 +110,7 @@ def bath():
     # door frame, open door, warm bedroom light behind
     dw=pbr('b_door','wooden_floor_02',1.4,(.62,.55,.46)); 
     for x in(-.57,.32): box('jamb',(x,-1.41,1.01),(.05,.16,2.04),dw)
-    box('lintel',(-.125,-1.41,2.05),(.94,.16,.06),dw); d=box('door',(-.98,-1.80,1.0),(.04,.84,2.0),dw,.004); d.rotation_euler.z=math.radians(-8); box('hall',(-.12,-3.6,1.2),(3,.05,2.6),pbr('b_hall','beige_wall_001',1.8,(.62,.50,.38),flat=True),0); box('hallf',(-.12,-2.5,-.05),(3,2.2,.1),fl,0)
+    box('lintel',(-.125,-1.41,2.05),(.94,.16,.06),dw); d=box('door',(-.98,-1.80,1.0),(.04,.84,2.0),dw,.004); d.rotation_euler.z=math.radians(-8); box('hall',(-.12,-3.6,1.2),(3,.05,2.6),pbr('b_hall','beige_wall_001',1.8,(.62,.50,.38),flat=True),0); box('hallc',(-.12,-2.5,2.42),(3,2.3,.06),P('hallc',(.55,.50,.44),.9),0); box('hallf',(-.12,-2.5,-.05),(3,2.2,.1),fl,0)
     area('face',(0,.80,1.98),(0,.12,1.32),13,.45,(1.,.97,.90),glossy=False); area('halll',(.5,-2.5,2.1),(-.1,-1.6,.9),26,.5,(1,.62,.32)); world('qwantani_dusk_2_puresky',.025,0,(.6,.75,1.))
     # condensation runs on the mirror
     w=P('water',(1,1,1),.0,trans=1.,ior=1.33); rng=random.Random(4)
@@ -118,7 +118,7 @@ def bath():
     return dict(W=W,rain=lambda t:None)
 def tapwater(t0=0.):
     """a wobbling stream plus splash beads; returns per-time updater"""
-    w=P('water',(1,1,1),.0,trans=1.,ior=1.33); n,m=40,12; vs=[(0,0,0)]*((n+1)*m); fs=[(i*m+k,i*m+(k+1)%m,(i+1)*m+(k+1)%m,(i+1)*m+k) for i in range(n) for k in range(m)]; o=mesh('stream',vs,fs,w,True); beads=[ball('sp',(0,0,0),.0022,w,seg=8) for _ in range(46)]
+    w=P('water',(1,1,1),.0,trans=1.,ior=1.33); n,m=40,12; vs=[(0,0,0)]*((n+1)*m); fs=[(i*m+k,i*m+(k+1)%m,(i+1)*m+(k+1)%m,(i+1)*m+k) for i in range(n) for k in range(m)]; o=mesh('stream',vs,fs,w,True); beads=[ball('sp',(0,0,0),.0013,w,seg=8) for _ in range(46)]
     def upd(t,hit=.885,on=1.):
         co=[]; T0,B0=1.0,(hit if hit else .71)
         for i in range(n+1):
