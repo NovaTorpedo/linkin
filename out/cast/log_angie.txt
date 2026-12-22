@@ -1,0 +1,29 @@
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:32:49)
+OBJ import of 'base.obj' took 15.29 ms
+OBJ import of 'high-poly.obj' took 2.34 ms
+OBJ import of 'eyebrow006.obj' took 0.26 ms
+OBJ import of 'eyelashes02.obj' took 0.37 ms
+OBJ import of 'teeth_base.obj' took 3.25 ms
+OBJ import of 'tongue01.obj' took 0.45 ms
+OBJ import of 'knitted_sweater_02.obj' took 1.47 ms
+OBJ import of 'pants_wool.obj' took 1.53 ms
+OBJ import of 'elvs_basic_flatshoe2a.obj' took 7.60 ms
+OBJ import of 'cornrowsofelv5.obj' took 13.58 ms
+Time: 02:11.92 (Saving: 00:00.12)
+
+Time: 04:40.98 (Saving: 00:00.04)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+[WARN ] material.mhmaterial ....................: Not a valid key:  shaderDefine
+Info: Packed 16 file(s)
+Info: Saved as "angie.blend"
+CAST DONE angie
+
+Blender quit

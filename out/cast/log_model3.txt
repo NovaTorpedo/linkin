@@ -1,0 +1,22 @@
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:32:49)
+OBJ import of 'base.obj' took 11.46 ms
+OBJ import of 'high-poly.obj' took 1.85 ms
+OBJ import of 'eyebrow006.obj' took 0.26 ms
+OBJ import of 'eyelashes02.obj' took 0.37 ms
+OBJ import of 'teeth_base.obj' took 2.65 ms
+OBJ import of 'tongue01.obj' took 0.38 ms
+OBJ import of 'knitted_sweater_02.obj' took 1.15 ms
+OBJ import of 'pants_wool.obj' took 1.24 ms
+OBJ import of 'o4saken_curly01.obj' took 36.09 ms
+Time: 00:39.22 (Saving: 00:00.08)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+SKIN /home/runner/toolchain/mhdata/skins/young_african_female/young_african_female.mhmat
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] material.mhmaterial ....................: Not a valid key:  specularTexture
+CAST DONE model3
+
+Blender quit
