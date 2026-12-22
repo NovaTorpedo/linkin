@@ -1,7 +1,7 @@
 """Builds the finished cast (film-grade skin, eyes, hair, fabric), saves build/cast.blend, renders close-ups and magazine portraits."""
 import bpy, sys, os, math, random, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import characters as C, gpu
+import characters as C, device
 from mathutils import Vector as V, noise
 MODE=sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'cast'
 os.makedirs('build/plates',exist_ok=True); os.makedirs('out/cast',exist_ok=True)
@@ -183,7 +183,7 @@ def finish(name):
     rig['meshes']=','.join(o.name for o in [body]+list(parts.values())); rig['extra']=','.join(o.name for o in extra if o)
     return body,rig,parts,e*sc
 def stage():
-    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=96; s.cycles.use_denoising=True; gpu.setup(s); s.cycles.denoising_prefilter='ACCURATE'; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
+    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=96; s.cycles.use_denoising=True; device.setup(s); s.cycles.denoising_prefilter='ACCURATE'; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
     s.world=bpy.data.worlds.new('w'); s.world.use_nodes=True; b=s.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.10,.12,.17,1); b.inputs[1].default_value=.5
     cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera=cam; return s,cam
 def lights(t,k=1.):

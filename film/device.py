@@ -1,10 +1,10 @@
 """Use the graphics card when there is one, otherwise the processor."""
-import bpy, sys
+import bpy, os
 def setup(scene):
     c=scene.cycles; c.device='CPU'
     try: p=bpy.context.preferences.addons['cycles'].preferences
     except KeyError: print('RENDER DEVICE CPU'); return False
-    for kind in('OPTIX','CUDA'):
+    for kind in(os.environ.get('RENDER_WITH') or 'OPTIX,CUDA').split(','):
         try:
             p.compute_device_type=kind; p.refresh_devices(); g=[d for d in p.devices if d.type==kind]
             if g:

@@ -20,7 +20,12 @@ def sh(cmd,name,show=None,env=None):
         p.wait()
     if p.returncode: say('PROBLEM in',name); print('\n'.join('      '+k for k in keep),flush=True); FAIL.append(name)
     return p.returncode==0
-def blender(script,args,name,show=r'RENDER DEVICE|MISSING|Error|FAIL',env=None): return sh(['blender','-b','--python-exit-code','1','--python',script,'--',*map(str,args)],name,show,env)
+def blender(script,args,name,show=r'RENDER DEVICE|MISSING|Error|FAIL',env=None):
+    cmd=['blender','-b','--python-exit-code','1','--python',script,'--',*map(str,args)]; ok=sh(cmd,name,show,env); lg=open(f'{LOG}/{name}.txt').read()
+    if not ok and 'RENDER DEVICE OPTIX' in lg and not os.environ.get('RENDER_WITH'):
+        say('Trying again with the other graphics mode'); os.environ['RENDER_WITH']='CUDA'; FAIL.remove(name); shutil.copy(f'{LOG}/{name}.txt',f'{LOG}/{name}_optix.txt'); ok=sh(cmd,name,show,env); lg=open(f'{LOG}/{name}.txt').read()
+    if 'RENDER DEVICE CPU' in lg: stop('Blender cannot see the graphics card, so this would take days. Please send Claude a screenshot.')
+    return ok
 def stop(m): say(m); sys.exit(1)
 # ------------------------------------------------------------------ setup
 def setup():

@@ -1,12 +1,12 @@
 """blender -b --python film/render.py -- SHOT START END STEP QUALITY   (frames are 1-based inside the shot)"""
 import bpy, sys, os, time, shutil
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import shots, timeline as T, kit as K, gpu
+import shots, timeline as T, kit as K, device
 sid,a,b,step,q=sys.argv[sys.argv.index('--')+1:][:5]; a,b,step=int(a),int(b),int(step)
 bpy.ops.wm.read_homefile(use_empty=True); s=bpy.context.scene; s.render.fps=T.FPS
 if s.world is None: s.world=bpy.data.worlds.new('w0')
 S=shots.make(sid); n=S.sh['frames']; b=min(b,n); plate=sid.startswith('p_')
-r=s.render; r.engine='CYCLES'; c=s.cycles; gpu.setup(s); r.use_persistent_data=True
+r=s.render; r.engine='CYCLES'; c=s.cycles; device.setup(s); r.use_persistent_data=True
 W,H=((540,1170) if sid=='p_feed' else (810,1755)) if plate else (1920,816)
 sc,sm,th={'test':(.5,24,.08),'standard':(2/3,48,.035),'high':(1.,88,.022),'plate':(.6,32,.06)}[q]
 r.resolution_x=int(W*sc)//2*2; r.resolution_y=int(H*sc)//2*2; c.samples=sm; c.use_adaptive_sampling=True; c.adaptive_threshold=th; c.adaptive_min_samples=12; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='ACCURATE'
