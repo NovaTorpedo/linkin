@@ -1,15 +1,15 @@
-"""Angel's Chronicles on Google Colab.   run.py test | run.py film [standard|high]
-Everything finished is kept in Google Drive, so running the same step again carries on where it stopped."""
+"""Angel's Chronicles on Google Colab.   run.py test | shot ID [standard|high] | restore FILE... | finish [standard|high]
+Work stays on the Colab machine; the notebook downloads each finished piece to the user's PC. No Google Drive access."""
 import os,sys,subprocess as sp,time,json,hashlib,shutil,glob,re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0,'film'); import timeline as T
-KEEP=os.environ.get('KEEP','/content/drive/MyDrive/AngelsChronicles'); HOME=os.path.expanduser('~/toolchain'); LOG=f'{KEEP}/logs'
+KEEP=os.environ.get('KEEP','/content/AngelsChronicles'); HOME=os.path.expanduser('~/toolchain'); LOG=f'{KEEP}/logs'
 os.environ.setdefault('GITHUB_PATH','/dev/null'); os.environ['PATH']=f'{HOME}/blender:'+os.environ['PATH']
 for d in(LOG,f'{KEEP}/build/plates','out/cast','build/plates/p_feed'): os.makedirs(d,exist_ok=True)
 FAIL=[]
 def say(*a): print(time.strftime('[%H:%M]'),*a,flush=True)
 def sig(*fs): return hashlib.sha1(b''.join(open(f,'rb').read() for f in fs)).hexdigest()[:10]
 def sh(cmd,name,show=None,env=None):
-    """run a step; the whole output goes to a log in Drive, only useful lines to the screen"""
+    """run a step; the whole output goes to a log file, only useful lines to the screen"""
     keep=[]
     with open(f'{LOG}/{name}.txt','w') as lg:
         p=sp.Popen(cmd,shell=isinstance(cmd,str),stdout=sp.PIPE,stderr=sp.STDOUT,text=True,errors='replace',env={**os.environ,**(env or {})})
@@ -81,21 +81,36 @@ def test():
         x=[float(v) for v in re.findall(r'FRAME \S+ \d+ ([\d.]+)s',open(f'{LOG}/time_{sid}.txt').read())]
         if len(x)>1: T0[st]=sum(x[1:])/len(x[1:])
     if len(T0)==4: h=sum(s['frames']*T0[s['set']] for s in tb)/3600; say(f'Seconds per frame: { {k:round(v,1) for k,v in T0.items()} }. The whole film at STANDARD needs about {h:.1f} hours of graphics card time.')
-    finish(F,'ROUGH_CUT','draft'); say('Test finished. In your Google Drive folder AngelsChronicles: TEST_1 to TEST_4, the portraits, and ROUGH_CUT.mp4 (stills with the full sound).')
+    finish(F,'ROUGH_CUT','draft'); say('Test finished. Your browser will now download AngelsChronicles_TEST.zip.')
 # ------------------------------------------------------------------ film
 def count(F,s): return len(glob.glob(f"{F}/{s['id']}/[0-9]*.jpg"))
-def film(q='standard'):
-    F=f'{KEEP}/frames_{q}'; tb=T.table(); tot=sum(s['frames'] for s in tb)
-    for i,s in enumerate(tb):
-        n=count(F,s); say(f"Shot {i+1}/{len(tb)} {s['id']}: {n} of {s['frames']} frames done, film {100*sum(count(F,x) for x in tb)//tot}%")
-        blender('film/render.py',[s['id'],1,s['frames'],1,q],'film_'+s['id'],r'MISSING|Error|FRAME \S+ \d*0 ',{'FRAMES':F})
-    left=tot-sum(count(F,s) for s in tb)
-    if left: stop(f'{left} frames are still missing. Run this step again.')
-    finish(F,'ANGELS_CHRONICLES_Scene1',''); say('Finished. Your film is ANGELS_CHRONICLES_Scene1.mp4 in the Google Drive folder AngelsChronicles.')
+def missing(F,s): return s['frames']-count(F,s)
+def shot(sid,q):
+    """render one shot, then pack it as a small near-lossless clip to download"""
+    F=f'{KEEP}/frames_{q}'; tb=T.table(); i,s=next((i,s) for i,s in enumerate(tb) if s['id']==sid); clip=f'{KEEP}/saved_{q}_{sid}.mp4'; tot=sum(x['frames'] for x in tb)
+    if missing(F,s):
+        say(f"Shot {i+1}/{len(tb)} {sid}: {s['frames']} frames, film {100*sum(count(F,x) for x in tb)//tot}% done")
+        if not blender('film/render.py',[sid,1,s['frames'],1,q],'film_'+sid,r'MISSING|Error|FRAME \S+ \d*0 ',{'FRAMES':F}) or missing(F,s): stop(f"{sid} stopped early. Press play again to carry on.")
+    if not os.path.exists(clip) and not sh(['ffmpeg','-v','error','-y','-framerate',str(T.FPS),'-i',f'{F}/{sid}/%04d.jpg','-c:v','libx264','-preset','medium','-crf','10','-pix_fmt','yuv444p',clip],'pack_'+sid): stop('Could not save '+sid)
+def restore(fs):
+    """turn downloaded clips from an earlier session back into finished frames"""
+    for f in fs:
+        m=re.search(r'saved_(standard|high)_(s\d+[a-z]?_[a-z]+)',os.path.basename(f)); s=m and next((x for x in T.table() if x['id']==m[2]),None)
+        if not s: say('Skipped, not a saved shot:',f); continue
+        D=f'{KEEP}/frames_{m[1]}/{m[2]}'; os.makedirs(D,exist_ok=True)
+        sh(['ffmpeg','-v','error','-y','-i',f,'-fps_mode','passthrough','-q:v','1','-pix_fmt','yuvj444p',f'{D}/%04d.jpg'],'restore_'+m[2]); n=len(glob.glob(D+'/[0-9]*.jpg'))
+        if n==s['frames']: shutil.copy(f,f'{KEEP}/saved_{m[1]}_{m[2]}.mp4'); say('Restored',m[2])
+        else: shutil.rmtree(D); say(f"{m[2]} is damaged ({n} of {s['frames']} frames), it will be rendered again")
 def finish(F,name,mode):
     w=sound(); say('Putting the film together'); 
     if sh([sys.executable,'film/finish.py',F,w,f'out/{name}.mp4']+([mode] if mode else []),name,'missing'): shutil.copy(f'out/{name}.mp4',KEEP); shutil.copy(f'out/{name}.srt',KEEP)
 if __name__=='__main__':
-    m=sys.argv[1]; q=sys.argv[2] if len(sys.argv)>2 else 'standard'; assert m in('test','film') and q in('standard','high')
-    setup(); test() if m=='test' else film(q)
-    if FAIL: say('Steps with problems:',', '.join(FAIL),'- please send Claude those files from the logs folder.')
+    m,*A=sys.argv[1:]
+    if m=='restore': restore(A); sys.exit(0)
+    q=A[-1] if A and A[-1] in('standard','high') else 'standard'
+    if m=='finish':
+        F=f'{KEEP}/frames_{q}'; left=sum(missing(F,s) for s in T.table())
+        if left: stop(f'{left} frames are still missing. Press play again.')
+        finish(F,'ANGELS_CHRONICLES_Scene1',''); sys.exit(bool(FAIL))
+    assert m in('test','shot'); setup(); test() if m=='test' else shot(A[0],q)
+    if FAIL: say('Steps with problems:',', '.join(FAIL))
