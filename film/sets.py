@@ -82,7 +82,7 @@ def angie(scene_t=0.,dark=0.):
     rg=mesh('rug',[(-.9,-.95,.006),(.9,-.95,.006),(.9,.12,.006),(-.9,.12,.006)],[(0,1,2,3)],pbr('a_rug','wool_boucle',.5,(.52,.35,.30))); rg.modifiers.new('s','SOLIDIFY').thickness=.012
     for k in range(7): cushion('slip',(-.55+.13*(k%2),-.35,.03),(.10,.24,.05),P('slip',(.55,.30,.32),.9,sheen=.4),(0,0,8-16*(k%2))) if k<2 else None
     # dusk spill + the city's sodium glow beyond the glass
-    area('dusk',(-.10,1.95,1.95),(0,.0,.8),9*(1-.55*dark),1.4,(.42,.58,1.),1.1); area('sodium',(-1.6,3.2,.6),(0,1.,1.3),7,1.0,(1,.55,.22)); world('qwantani_dusk_2_puresky',.16*(1-.6*dark),60,(.55,.70,1.))
+    area('dusk',(-.10,1.95,1.95),(0,.0,.8),16*(1-.35*dark),1.4,(.42,.58,1.),1.1,glossy=False); area('hall',(1.45,-2.0,2.1),(-.5,-1.2,.5),20*(1-.72*dark),.7,(1,.66,.40),glossy=False); area('night',(-1.3,-.2,2.45),(.1,-.4,.5),7*(1-.3*dark),1.6,(.50,.64,1.),glossy=False); point('desk',(-1.45,-1.75,1.25),5*(1-.75*dark),.05,(1,.68,.38)); area('sodium',(-1.6,3.2,.6),(0,1.,1.3),9,1.0,(1,.55,.22),glossy=False); world('qwantani_dusk_2_puresky',.16*(1-.6*dark),60,(.55,.70,1.))
     rng=random.Random(5)
     for k in range(70): x=rng.uniform(-9,9); ball('bk',(x,rng.uniform(16,34),rng.uniform(-4.5,4.0)),rng.uniform(.05,.13),P(f'bk{k%5}',(0,0,0),.5,emit=((1,.55,.2),(1,.75,.45),(.6,.8,1),(1,.3,.2),(1,.85,.6))[k%5],es=16),seg=10)
     rain=rainfall('ar',-1.6,1.4,1.6,4.5,0,4,900,0,8.5); return dict(W=W,rain=rain,lamp=lamp)
@@ -93,7 +93,7 @@ def bath():
     # counter + basin
     ct=pbr('b_counter','concrete_wall_007',.9,(.78,.74,.68),.6); 
     for x0,x1 in((-.95,-.27),(.27,.95)): box('counter',((x0+x1)/2,.69,.80),(x1-x0,.52,.05),ct,.006)
-    box('counterF',(0,.465,.80),(.56,.07,.05),ct,.006); box('counterB',(0,.90,.80),(.56,.10,.05),ct,.006); box('cab',(0,.72,.38),(1.86,.44,.76),pbr('b_cab','wooden_floor_02',1.2,(.50,.44,.38)),.004)
+    box('counterF',(0,.465,.80),(.56,.07,.05),ct,.006); box('counterB',(0,.90,.80),(.56,.10,.05),ct,.006); box('cab',(0,.72,.33),(1.86,.44,.66),pbr('b_cab','wooden_floor_02',1.2,(.50,.44,.38)),.004)
     lathe('basin',[(0,.0),(.05,.002),(.15,.018),(.215,.07),(.238,.135),(.262,.148),(.268,.140),(.250,.118),(.22,.03),(.05,-.02)],(0,.68,.70),cer,64); cyl('drain',(0,.68,.705),.022,.006,ch,bev=.001)
     tube('tap',[(0,.885,.82),(0,.885,1.00),(0,.86,1.055),(0,.79,1.06),(0,.745,1.03),(0,.742,1.0)],.0125,ch,5); cyl('tapb',(0,.885,.835),.024,.03,ch,bev=.003); tube('lever',[(.0,.885,1.05),(.03,.89,1.075),(.075,.895,1.08)],.006,ch)
     # mirror with aged edge, shelf
@@ -110,8 +110,8 @@ def bath():
     # door frame, open door, warm bedroom light behind
     dw=pbr('b_door','wooden_floor_02',1.4,(.62,.55,.46)); 
     for x in(-.57,.32): box('jamb',(x,-1.41,1.01),(.05,.16,2.04),dw)
-    box('lintel',(-.125,-1.41,2.05),(.94,.16,.06),dw); d=box('door',(-.98,-1.80,1.0),(.04,.84,2.0),dw,.004); d.rotation_euler.z=math.radians(-8); box('hall',(-.12,-3.6,1.2),(3,.05,2.6),pbr('b_hall','worn_plaster_wall',1.6,(.8,.62,.45)),0); box('hallf',(-.12,-2.5,-.05),(3,2.2,.1),fl,0)
-    area('halll',(.5,-2.5,2.1),(-.1,-1.6,.9),26,.5,(1,.62,.32)); world('qwantani_dusk_2_puresky',.025,0,(.6,.75,1.))
+    box('lintel',(-.125,-1.41,2.05),(.94,.16,.06),dw); d=box('door',(-.98,-1.80,1.0),(.04,.84,2.0),dw,.004); d.rotation_euler.z=math.radians(-8); box('hall',(-.12,-3.6,1.2),(3,.05,2.6),pbr('b_hall','beige_wall_001',1.8,(.62,.50,.38),flat=True),0); box('hallf',(-.12,-2.5,-.05),(3,2.2,.1),fl,0)
+    area('face',(0,.80,1.98),(0,.12,1.32),13,.45,(1.,.97,.90),glossy=False); area('halll',(.5,-2.5,2.1),(-.1,-1.6,.9),26,.5,(1,.62,.32)); world('qwantani_dusk_2_puresky',.025,0,(.6,.75,1.))
     # condensation runs on the mirror
     w=P('water',(1,1,1),.0,trans=1.,ior=1.33); rng=random.Random(4)
     for k in range(40): ball('dr',(rng.uniform(-.4,.4),.9385,rng.uniform(1.14,1.36)),rng.uniform(.0012,.003),w,(1,.5,1.3),10)
@@ -129,8 +129,8 @@ def tapwater(t0=0.):
     return upd
 # ------------------------------------------------------------------ WENDY'S ROOM
 def wendy():
-    wl=pbr('w_wall','white_plaster_02',1.4,(1.,.70,.72)); fl=pbr('w_floor','herringbone_parquet',1.3,(.95,.76,.62),.6); W=room(-2.7,2.7,-1.70,3.0,2.85,wl,fl,P('w_ceil',(.85,.78,.76),.8),[('+y',-2.15,-.45,.55,2.35)])
-    gold=P('gold',(.90,.62,.30),.22,1.); pink=pbr('w_velvet','velour_velvet',.4,(.95,.42,.55)); cream=pbr('w_cream','curly_teddy_natural',.35,(1,.93,.88)); satin=pbr('w_satin','crepe_satin',.5,(.98,.80,.82),.7); wh=P('lacq',(.88,.84,.82),.18,coat=.6)
+    wl=pbr('w_wall','white_plaster_02',1.4,(.80,.52,.55),flat=True); fl=pbr('w_floor','herringbone_parquet',1.3,(.95,.76,.62),.6); W=room(-2.7,2.7,-1.70,3.0,2.85,wl,fl,P('w_ceil',(.85,.78,.76),.8),[('+y',-2.15,-.45,.55,2.35)])
+    gold=P('gold',(.90,.62,.30),.22,1.); pink=pbr('w_velvet','velour_velvet',.4,(.72,.22,.36),flat=True); cream=pbr('w_cream','curly_teddy_natural',.35,(1,.93,.88)); satin=pbr('w_satin','crepe_satin',.5,(.82,.58,.62),.7,flat=True); wh=P('lacq',(.88,.84,.82),.18,coat=.6)
     # wall panelling
     for x in(.35,1.35,2.35):
         for z0,z1 in((.25,2.45),): 
@@ -170,7 +170,7 @@ def wendy():
     fr=wh
     for x in(-2.15,-1.30,-.45): box('wm',(x,3.03,1.45),(.05,.06,1.8),fr)
     for z in(.55,2.35): box('wm',(-1.30,3.03,z),(1.75,.06,.05),fr)
-    box('wsill',(-1.30,2.94,.53),(1.85,.18,.035),wh); tube('wrail',[(-2.45,2.86,2.48),(-1.3,2.86,2.485),(-.15,2.86,2.48)],.013,gold); area('wdusk',(-1.3,3.7,1.7),(-1.0,1.2,.8),16,1.6,(.45,.58,1.),1.6)
+    box('wsill',(-1.30,2.94,.53),(1.85,.18,.035),wh); tube('wrail',[(-2.45,2.86,2.48),(-1.3,2.86,2.485),(-.15,2.86,2.48)],.013,gold); area('wdusk',(-1.3,3.7,1.7),(-1.0,1.2,.8),16,1.6,(.45,.58,1.),1.6,glossy=False); area('wfill',(-.5,-1.0,2.6),(.2,1.0,1.0),30,1.5,(1,.90,.84),glossy=False)
     # shoe + bag shelves on the -X wall
     for z in(.35,.75,1.15,1.55,1.95): box('sh',(-2.55,.75,z),(.28,1.9,.025),wh,.004); area('shl',(-2.52,.75,z-.02),(-2.52,.75,0),1.3,1.6,(1,.80,.62),.03) if z>.4 else None
     for y in(-.2,1.7): box('shs',(-2.55,y,1.12),(.28,.025,1.75),wh,.004)
@@ -197,7 +197,7 @@ def wendy():
     world('qwantani_dusk_2_puresky',.14,60,(.6,.72,1.))
     return dict(W=W,rain=lambda t:None)
 def wcurtains():
-    m=pbr('w_curt','crepe_satin',.6,(1.,.55,.66)); L=curtain('cl',0,1,.05,2.46,2.86,m,8,.05,1); R=curtain('cr',0,1,.05,2.46,2.86,m,8,.05,3)
+    m=pbr('w_curt','crepe_satin',.6,(.74,.36,.46),flat=True); L=curtain('cl',0,1,.05,2.46,2.86,m,8,.05,1); R=curtain('cr',0,1,.05,2.46,2.86,m,8,.05,3)
     def upd(o,t=0.):
         w=.98-.62*o; L.scale.x=w; L.location.x=-2.42; R.scale.x=w; R.location.x=-.16-w
         for c,s in((L,1),(R,2)): c.scale.y=1; c.location.y=2.86*(1-c.scale.y)+.012*math.sin(t*5+s)*(o>.02)*(o<.98)

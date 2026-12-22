@@ -16,7 +16,7 @@ def principled(name,color=(.8,.8,.8),rough=.5,metal=0,emit=None,es=1.,coat=0.,sh
 def bumpy(m,scale=40,strength=.2,dist=.002,detail=4,rough_var=0.):
     nt=m.node_tree; b=nt.nodes['Principled BSDF']; tc=nt.nodes.new('ShaderNodeTexCoord'); n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=scale; n.inputs['Detail'].default_value=detail; nt.links.new(tc.outputs['Object'],n.inputs['Vector'])
     bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=strength; bp.inputs['Distance'].default_value=dist; nt.links.new(n.outputs['Fac'],bp.inputs['Height']); nt.links.new(bp.outputs['Normal'],b.inputs['Normal']); return m
-def pbr(name,tex,scale=1.,tint=None,rough=None,nstr=1.):
+def pbr(name,tex,scale=1.,tint=None,rough=None,nstr=1.,flat=False):
     """box-projected Poly Haven texture set in object space (metres)"""
     key=f'{name}'
     if key in _M:
@@ -34,6 +34,9 @@ def pbr(name,tex,scale=1.,tint=None,rough=None,nstr=1.):
     c=img('diff',False); r=img('rough',True); nn=img('nor',True)
     if c:
         out=c.outputs['Color']
+        if flat:                                      # keep only the weave: grey it, normalise to 1, then the tint is the true colour
+            q=c.image.copy(); q.scale(24,24); px=list(q.pixels); m_=sum((.2126*(px[i]**2.2)+.7152*(px[i+1]**2.2)+.0722*(px[i+2]**2.2)) for i in range(0,len(px),4))/(len(px)/4); bpy.data.images.remove(q)
+            bw=nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(out,bw.inputs[0]); mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=1/max(.02,m_); nt.links.new(bw.outputs[0],mu.inputs[0]); mi=nt.nodes.new('ShaderNodeMath'); mi.operation='MINIMUM'; mi.inputs[1].default_value=1.5; nt.links.new(mu.outputs[0],mi.inputs[0]); out=mi.outputs[0]
         if tint:
             mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1; nt.links.new(out,mx.inputs[6]); mx.inputs[7].default_value=(*tint,1); out=mx.outputs[2]
         nt.links.new(out,b.inputs['Base Color'])
@@ -139,11 +142,11 @@ def ph(name,c,rot=0.,scale=1.,h=None):
     for o in new:
         if o.parent is None: o.parent=root; o.matrix_parent_inverse=Matrix.Translation((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z))
     root.location=c; root.rotation_euler.z=math.radians(rot); root.scale=(scale,)*3; return root
-def area(name,loc,target,e,size,col=(1,1,1),sy=None,spread=None,cam=False):
+def area(name,loc,target,e,size,col=(1,1,1),sy=None,spread=None,cam=False,glossy=True):
     l=bpy.data.lights.new(name,'AREA'); l.energy=e; l.size=size; l.color=col
     if sy: l.shape='RECTANGLE'; l.size_y=sy
     if spread: l.spread=math.radians(spread)
-    o=link(bpy.data.objects.new(name,l)); o.location=loc; o.rotation_euler=(V(target)-V(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=cam; o.visible_glossy=True; return o
+    o=link(bpy.data.objects.new(name,l)); o.location=loc; o.rotation_euler=(V(target)-V(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=cam; o.visible_glossy=glossy; o.visible_transmission=False; return o
 def point(name,loc,e,r=.03,col=(1,.8,.6)): l=bpy.data.lights.new(name,'POINT'); l.energy=e; l.shadow_soft_size=r; l.color=col; o=link(bpy.data.objects.new(name,l)); o.location=loc; o.visible_camera=False; return o
 def phone(name,screen=None,emit=2.2,case=(.02,.02,.025)):
     root=link(bpy.data.objects.new(name,None)); b=box(name+'_b',(0,0,0),(.0745,.156,.0085),principled(name+'_case',case,.35,coat=.5),bev=.0040,seg=4); b.parent=root
@@ -161,21 +164,22 @@ def key(o,fr,*paths):
 def heel(name,mat,mat2):
     """a pink stiletto pump, toe towards -Y, 24 cm long"""
     root=link(bpy.data.objects.new(name,None)); n=48; m=22; H=.085; vs=[];fs=[]
+    ss=lambda a,b,x:(lambda q:q*q*(3-2*q))(max(0,min(1,(x-a)/(b-a))))
     def sect(s):
-        y=.115-.235*s; z=H*(1-V((s,)*3).x) if False else H*(1/(1+math.exp((s-.42)*11))-.012); w=.026+.013*math.exp(-((s-.70)/.19)**2)-.004*math.exp(-((s-.35)/.15)**2)
-        if s>.80: w*=math.sqrt(max(0,1-((s-.80)/.2)**2.4))+.03
-        if s<.10: w*=math.sqrt(max(0,1-((.10-s)/.10)**2*.8))
-        top=.052*math.exp(-((s-.0)/.22)**2)+.018+.018*math.exp(-((s-.82)/.10)**2); return y,z,w,top
+        """one slice: along, sole height, half width, upper height, how far the upper closes over the foot"""
+        y=.115-.235*s; z=H*(1/(1+math.exp((s-.42)*11))-.012); w=.026+.013*math.exp(-((s-.70)/.19)**2)-.004*math.exp(-((s-.35)/.15)**2); h=.056*math.exp(-(s/.27)**2)+.017+.015*math.exp(-((s-.76)/.13)**2)
+        if s>.74: k=(s-.74)/.26; w*=math.sqrt(max(0,1-k**2.2))*.97+.03; h*=1-.72*k**1.7
+        if s<.10: w*=math.sqrt(max(0,1-((.10-s)/.10)**2*.985))
+        return y,z,w,h,math.radians(96+88*ss(.58,.78,s))
     for i in range(n+1):
-        s=i/n; y,z,w,top=sect(s); close=1 if s<.70 else 1+1.0*min(1,(s-.70)/.07)
-        for j in range(m+1):
-            a=(j/m*2-1)*(math.pi/2)*close; x=w*math.sin(a) if abs(a)<=math.pi/2 else w*math.sin(a); zz=z+top*(1-math.cos(a))/(1 if close==1 else 2) ; vs.append((x*(1 if abs(a)<math.pi/2 else 1),y,zz))
+        y,z,w,h,am=sect(i/n)
+        for j in range(m+1): a=(j/m*2-1)*am; vs.append((w*math.sin(a),y,z+h*(1-math.cos(a))/(1-math.cos(am))))
     for i in range(n):
         for j in range(m): a=i*(m+1)+j; fs.append((a,a+m+1,a+m+2,a+1))
     o=mesh(name+'_u',vs,fs,mat,True); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.0022; so.offset=0; su=o.modifiers.new('u','SUBSURF'); su.levels=0; su.render_levels=1; o.parent=root
     sv=[];sf=[]
     for i in range(n+1):
-        y,z,w,_=sect(i/n)
+        y,z,w,_,_a=sect(i/n)
         for q in(-1,-.5,0,.5,1): sv.append((w*.93*q,y,z-.0015-.002*(1-q*q)))
     for i in range(n):
         for j in range(4): a=i*5+j; sf.append((a,a+1,a+6,a+5))

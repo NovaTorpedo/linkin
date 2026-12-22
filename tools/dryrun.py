@@ -48,6 +48,17 @@ for sid in sys.argv[1:]:
             for nm,sd in(('gripR','R'),('gripL','L')):
                 ph_=bpy.data.objects.get('ph') or bpy.data.objects.get('wph')
                 if A and ph_: r.append(f"{nm}={(A.w(A.head('finger2-2.'+sd))-ph_.matrix_world.translation).length*100:.0f}cm")
+            for sd in('R','L'):
+                ph_=bpy.data.objects.get('ph') or bpy.data.objects.get('wph')
+                if A and ph_ and not ph_.hide_render and (A.w(A.head('finger2-2.'+sd))-ph_.matrix_world.translation).length<.09:
+                    bad=[]
+                    for i in range(1,6):
+                        for j in(1,2,3):
+                            nm=f'finger{i}-{j}.{sd}'; m=A.M(nm)
+                            for q_ in(0,.5,1): 
+                                w=ph_.matrix_world.inverted()@A.w(m@V((0,A.B[nm].length*q_,0))); 
+                                if abs(w.x)<.043 and abs(w.y)<.084 and -.011<w.z<.012: bad.append(f'{nm}@{w.x*100:.1f},{w.y*100:.1f},{w.z*100:.1f}')
+                    r.append(f'FINGERS{sd} '+(' '.join(bad) or 'clean'))
             print(f'  {sid} f{f} cam=({cp.x:.2f},{cp.y:.2f},{cp.z:.2f}) focus={fd:.2f} centre:',' > '.join(hits),*r,flush=True)
             if S.screen:
                 p=S.screen[1](t)

@@ -71,7 +71,7 @@ def eyes(o):
     for m in o.data.materials:
         try:
             g=G(m); bc=g.b.inputs['Base Color']; 
-            if bc.links: s=bc.links[0].from_socket; h=g.n('HueSaturation'); h.inputs['Saturation'].default_value=.55; g.l(s,h.inputs['Color']); g.l(g.mix('MULTIPLY',1.,h.outputs[0],(.84,.80,.74,1)),bc)
+            if bc.links: s=bc.links[0].from_socket; h=g.n('HueSaturation'); h.inputs['Saturation'].default_value=.75; g.l(s,h.inputs['Color']); ga=g.n('Gamma'); ga.inputs['Gamma'].default_value=2.1; g.l(h.outputs[0],ga.inputs['Color']); g.l(g.mix('MULTIPLY',1.,ga.outputs[0],(.98,.92,.84,1)),bc)
             g.set(Roughness=.32,Specular_IOR_Level=.4,Coat_Weight=1.,Coat_Roughness=.015,Coat_IOR=1.42,Subsurface_Weight=.05,Subsurface_Scale=.003)
         except StopIteration: print('eye shader unusual',[n.type for n in m.node_tree.nodes])
 def cloth(o,tint=None,keep=.0,weave=1500,sheen=.35,rough=.85,val=1.6,thread=.25):

@@ -81,8 +81,9 @@ class Actor:
             s.rot(n,(0,0,1),yaw*k); q=(s.M(n).to_quaternion()@s.rest[n].to_quaternion().inverted()); s.rot(n,q@V((-1,0,0)),pit*k)
             if tilt: s.rot(n,q@V((0,1,0)),tilt*k)
     def eyes(s,world,jx=0.,jz=0.):
+        mid=(s.head('eye.L')+s.head('eye.R'))/2; g=s.a(world)-mid; tg=mid+g*max(1.,.80/max(.05,g.length))      # soften convergence: close targets otherwise read as cross-eyed
         for e in('eye.L','eye.R'):
-            p=s.head(e); d=(s.a(world)-p).normalized(); base=s.M('head').to_quaternion()@s.rest['head'].to_quaternion().inverted(); f=base@V((0,-1,0)); q=f.rotation_difference(d); ax,an=q.to_axis_angle(); an=min(an,math.radians(27))
+            p=s.head(e); d=(tg-p).normalized(); base=s.M('head').to_quaternion()@s.rest['head'].to_quaternion().inverted(); f=base@V((0,-1,0)); q=f.rotation_difference(d); ax,an=q.to_axis_angle(); an=min(an,math.radians(27))
             s.set_rot(e,Quaternion(ax,an)@base@s.rest[e].to_quaternion()); 
             loc=base.inverted()@(Quaternion(ax,an)@f)
         s.f['eyeLookDownLeft']=s.f['eyeLookDownRight']=max(0,min(1,-loc.z*1.9)); s.f['eyeLookUpLeft']=s.f['eyeLookUpRight']=max(0,min(1,loc.z*1.6))
@@ -115,6 +116,9 @@ class Actor:
         if thumb is not None:
             for j in(1,2,3):
                 n=f'finger1-{j}.{sd}'; _,f,pn=s.handframe(sd); d=(s.M(n).to_3x3()@V((0,1,0))).normalized(); s.rot(n,d.cross(pn*.6+f*.4),thumb*(.6 if j==1 else 1.))
+    def point(s,n,d):
+        """turn a bone so it runs along a world direction"""
+        v=(s.M(n).to_3x3()@V((0,1,0))).normalized(); s.set_rot(n,v.rotation_difference(s.ad(d))@s.M(n).to_quaternion())
     def leg(s,sd,ankle,knee=(0,-1,0),toe=None):
         fq=s.rest['foot.'+sd].to_quaternion(); s._ik('upperleg01.'+sd,'lowerleg01.'+sd,'foot.'+sd,s.a(ankle),s.ad(knee))
         q=fq
@@ -131,7 +135,11 @@ class Actor:
         """wrap a hand round a phone whose centre/normal/up are given in world space"""
         c=V(c); n=V(normal).normalized(); u=V(up); u=(u-n*u.dot(n)).normalized(); r=u.cross(n)       # r: towards the viewer's right of the screen
         sg=1 if sd=='L' else -1; side=s.W.to_3x3()@V((sg,0,0)); side=r*(1 if r.dot(side)>0 else -1)
-        f=(u*.80-side*.60).normalized(); s.arm(sd,c-f*.088*s.sc/1.1-u*.018+side*.012-n*.030,elbow,f,n); s.curl(sd,[20,24,27,30],10+press*16)
+        f=(u*.80-side*.60).normalized(); s.arm(sd,c-f*.088*s.sc/1.1-u*.018+side*.012-n*.035,elbow,f,n)
+        for i,sp in enumerate((.16,.05,-.05,-.16)):                          # fingers lie flat behind the phone; only the tips wrap past its far edge
+            d=(f+(u*.6+side*.8)*sp).normalized()
+            for j,k in((1,.01),(2,.02),(3,.05)): s.point(f'finger{i+2}-{j}.{sd}',d+n*k)
+        for j,d in((1,u*.66+side*.46+n*.75),(2,u*.72+side*.08+n*.85),(3,u*(.88-.25*press)-side*(.38+.35*press)+n*(.22-.2*press))): s.point(f'finger1-{j}.{sd}',d)
     def vary(s,t,k=1.):
         """life: breathing and tiny postural drift"""
         s.bend(fwd=(.7*math.sin(t*1.75)+1.2*wob(t,3,.4))*k,side=1.3*wob(t,5,.33)*k,twist=1.4*wob(t,9,.3)*k)

@@ -80,13 +80,7 @@ def test():
             d.text((8,r*234+4),s['id'],font=ft,fill=(240,200,120))
             for c,f in enumerate(sorted(glob.glob(f"{F}/{s['id']}/*.jpg"))[:4]): im.paste(Image.open(f).resize((480,204)),(c*480,r*234+30))
         p=f'{KEEP}/TEST_{k//6+1}.jpg'; im.save(p,quality=90); out.append(p)
-    say('Timing the finished look'); T0={}
-    for st,sid in(('city','s01_aerial'),('angie','s05_silence'),('bath','s14_try'),('wendy','s12_everyone')):
-        D=f'out/timing/{sid}'; shutil.rmtree(D,ignore_errors=True); blender('film/render.py',[sid,40,42,1,'standard'],'time_'+sid,'zzz',{'FRAMES':os.path.abspath('out/timing')})
-        x=[float(v) for v in re.findall(r'FRAME \S+ \d+ ([\d.]+)s',open(f'{LOG}/time_{sid}.txt').read())]
-        if len(x)>1: T0[st]=sum(x[1:])/len(x[1:])
-    if len(T0)==4: h=sum(s['frames']*T0[s['set']] for s in tb)/3600; say(f'Seconds per frame: { {k:round(v,1) for k,v in T0.items()} }. The whole film at STANDARD needs about {h:.1f} hours of graphics card time.')
-    finish(F,'ROUGH_CUT','draft'); say('Test finished. Your browser will now download AngelsChronicles_TEST.zip.')
+    say('Test finished. Your browser will now download AngelsChronicles_TEST.zip.')
 # ------------------------------------------------------------------ film
 def count(F,s): return len(glob.glob(f"{F}/{s['id']}/[0-9]*.jpg"))
 def missing(F,s): return s['frames']-count(F,s)

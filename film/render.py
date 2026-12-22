@@ -12,7 +12,7 @@ sc,sm,th={'test':(.5,24,.08),'standard':(2/3,48,.035),'high':(1.,88,.022),'plate
 r.resolution_x=int(W*sc)//2*2; r.resolution_y=int(H*sc)//2*2; c.samples=sm; c.use_adaptive_sampling=True; c.adaptive_threshold=th; c.adaptive_min_samples=12; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='ACCURATE'
 c.max_bounces=7; c.diffuse_bounces=3; c.glossy_bounces=4; c.transmission_bounces=6; c.transparent_max_bounces=24; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4.; c.sample_clamp_direct=20.; c.blur_glossy=.6; c.use_light_tree=True
 r.use_motion_blur=not plate; r.motion_blur_shutter=.5; c.motion_blur_position='CENTER'
-v=s.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=dict(city=.55,angie=.55,bath=.25,wendy=-.15).get(S.sh['set'],0)
+v=s.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=dict(city=.55,angie=.65,bath=.30,wendy=-.05).get(S.sh['set'],0)
 # bloom, as a lens would give
 s.use_nodes=True; nt=s.node_tree; nt.nodes.clear(); rl=nt.nodes.new('CompositorNodeRLayers'); gl=nt.nodes.new('CompositorNodeGlare'); co=nt.nodes.new('CompositorNodeComposite')
 try:
@@ -46,7 +46,7 @@ for f in frames:
     if S.screen:
         o,fn=S.screen; p=fn(t); nd=o.data.materials[0].node_tree; bs=nd.nodes['Principled BSDF']
         if p and os.path.exists(p):
-            im=bpy.data.images.load(p,check_existing=True); nd.nodes['IMG'].image=im; bs.inputs['Emission Strength'].default_value=1.7
+            im=bpy.data.images.load(p,check_existing=True); nd.nodes['IMG'].image=im; bs.inputs['Emission Strength'].default_value=dict(angie=.80,bath=1.25,wendy=1.3).get(S.sh['set'],1.)
         else: bs.inputs['Emission Strength'].default_value=0.; (print('NO SCREEN',p) if p else None)
         if S.__dict__.get('uvf'):
             for i,uv in enumerate(S.uvf(t)): o.data.uv_layers[0].data[i].uv=uv
